@@ -20,7 +20,7 @@ A primeira sincronização percorre todos os concursos individualmente, respeita
 
 ## Status
 
-v0.2.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Próximas versões: modelos probabilísticos calibrados, otimização inteira, MPI/OpenMP/CUDA e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
+v0.3.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Próximas versões: modelos probabilísticos calibrados, otimização inteira, MPI/OpenMP/CUDA e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
 
 English: reproducible statistical laboratory for Brazilian Mega-Sena draws. The uniform null model is the baseline; historical patterns are not forecasts. See the methodology for limitations.
 
@@ -35,3 +35,9 @@ Para carga consolidada, crie um ambiente virtual opcional:
     python3 -m megasena export reports/draws.csv
 
 Para importar um XLSX previamente baixado no portal oficial, use bulk --file CAMINHO. Para Parquet, instale requirements-parquet.txt no ambiente virtual e execute export reports/draws.parquet com seu Python. O endpoint e o formato real do arquivo precisam de verificação operacional; a API incremental continua disponível como fallback. Não há necessidade de instalar dependências para as demais funcionalidades.
+
+## Novidades v0.3
+    python3 -m megasena evaluate --start 101 --end 200 --games 10 --seeds 42 43 44 --block 10
+    python3 -m megasena scenario --cost 6 --prize4 1000 --prize5 50000 --prize6 10000000
+
+Scenario values are illustrative, not official prices/prizes. See [evaluation protocol](docs/EVALUATION.md) for frozen windows, optional finance CSV, paired bootstrap and limitations. On Slurm: START=101 END=200 sbatch hpc/evaluate.slurm. This module is sequential; Slurm requests one CPU. No predictive advantage established.
