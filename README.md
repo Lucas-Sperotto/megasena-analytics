@@ -1,69 +1,44 @@
-# Mega-Sena Analytics
+# Mega-Sena Analytics — 1.0.0rc1
 
-Laboratório científico aberto de estatística, probabilidade e computação de alto desempenho. GPL-3.0. Não realiza apostas, não promete ganhos e não possui vínculo com a CAIXA. Sob sorteios uniformes independentes, todas as combinações simples têm a mesma chance (1/50.063.860).
+Laboratório científico público de matemática, estatística, otimização combinatória, aprendizado de máquina e computação de alto desempenho. Software GPL-3.0; sem vínculo com a CAIXA, sem apostas reais e sem garantia de previsão ou retorno. Sob sorteios uniformes independentes, todas as combinações distintas de seis dezenas têm a mesma chance de sena.
 
-## Executar no Linux / Stargate
+## Instalar e validar
+Linux, Python 3.10+ e venv. Na raiz do checkout:
+    bash scripts/install.sh science
+    source .venv/bin/activate
+    python -m megasena.ops preflight
+    python -m megasena bulk
+    python -m megasena sync
+    python -m megasena audit-db
 
-Python 3.10+; sem bibliotecas externas. Na raiz:
+Se o XLSX falhar, use bulk --file com arquivo oficial local ou sync. A base deve estar contínua desde o concurso 1. Não execute coletores concorrentes. Perfis core (stdlib), science (XLSX, MILP, ML clássico) e full (também XGBoost, Parquet e PyTorch CPU). O instalador não ativa serviços nem baixa sorteios automaticamente. O checkout é necessário para scripts, documentação e backends nativos; pyproject declara os metadados do pacote Python.
 
-    python3 -m unittest discover -s tests -v
-    python3 -m megasena sync
-    python3 -m megasena report
-    python3 -m megasena backtest --start 101 --games 10 --seed 42
-    python3 -m megasena simulate --trials 100000 --workers 2 --seed 42
-    python3 -m megasena generate --games 10 --strategy diverse --seed 42
-    python3 -m megasena serve
+## Experimentos
+    mkdir -p reports
+    python -m megasena report > reports/statistics.json
+    python -m megasena infer --reps 199 > reports/inference.json
+    python -m megasena evaluate --start 101 --end 200 > reports/evaluation.json
+    python -m megasena optimize --numbers 1 2 3 4 5 6 7 8 9 10 11 12 --games 10 --candidates 300 --weights 1 2 1 1 --method compare > reports/optimization.json
+    python -m megasena ml --start 101 --end 150 --models uniform bayes > reports/ml.json
+    python -m megasena pipeline --id baseline-01
+    python -m megasena serve --port 8766
 
-Painel local: http://127.0.0.1:8766 (via túnel SSH). Arquivos locais em data/; não versionados. Para detalhes de implantação, consulte [Stargate](docs/STARGATE.md); para limites científicos, [Metodologia](docs/METHODOLOGY.md).
+Ajuste os intervalos aos dados disponíveis. O painel é somente leitura e privado (127.0.0.1), sem autenticação própria. Não publique diretamente.
 
-A primeira sincronização percorre todos os concursos individualmente, respeitando intervalo e retomada. Pode demorar; não execute múltiplos coletores simultaneamente. Se a API oficial estiver indisponível, não inventamos resultados. O comando report exige uma base contínua desde o concurso 1.
-
-## Status
-
-v0.5.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Próximas versões: modelos probabilísticos calibrados, otimização inteira, MPI/OpenMP/CUDA e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
-
-English: reproducible statistical laboratory for Brazilian Mega-Sena draws. The uniform null model is the baseline; historical patterns are not forecasts. See the methodology for limitations.
-
-## Novidades v0.2
-Para carga consolidada, crie um ambiente virtual opcional:
-
-    python3 -m venv .venv
-    .venv/bin/python -m pip install -r requirements-bulk.txt
-    .venv/bin/python -m megasena bulk
-    .venv/bin/python -m megasena sync
-    python3 -m megasena infer --reps 999 --seed 42
-    python3 -m megasena export reports/draws.csv
-
-Para importar um XLSX previamente baixado no portal oficial, use bulk --file CAMINHO. Para Parquet, instale requirements-parquet.txt no ambiente virtual e execute export reports/draws.parquet com seu Python. O endpoint e o formato real do arquivo precisam de verificação operacional; a API incremental continua disponível como fallback. Não há necessidade de instalar dependências para as demais funcionalidades.
-
-## Novidades v0.3
-    python3 -m megasena evaluate --start 101 --end 200 --games 10 --seeds 42 43 44 --block 10
-    python3 -m megasena scenario --cost 6 --prize4 1000 --prize5 50000 --prize6 10000000
-
-Scenario values are illustrative, not official prices/prizes. See [evaluation protocol](docs/EVALUATION.md) for frozen windows, optional finance CSV, paired bootstrap and limitations. On Slurm: START=101 END=200 sbatch hpc/evaluate.slurm. This module is sequential; Slurm requests one CPU. No predictive advantage established.
-
-## Novidades v0.4
-
-    python3 -m megasena optimize --games 10 --candidates 300 --method compare --exact-probabilities
-    python3 -m megasena optimize --numbers 1 2 3 4 5 6 7 8 --games 3 --candidates 28 --method exact
-
-Optional MILP solver:
-
-    python3 -m venv .venv
-    .venv/bin/python -m pip install -r requirements-optimization.txt
-    .venv/bin/python -m megasena optimize --games 5 --candidates 60 --method milp --seconds 30
-
-See [combinatorial optimization](docs/OPTIMIZATION.md). The objective counts unique subsets, not prediction accuracy. Exact outcome union can consume memory; limited to 30 games. All portfolios are virtual experiments. No historical database required.
-
-## Novidades v0.5
-
+## HPC
     make -C hpc cpu
-    python3 -m megasena hpc --backends python c cpp openmp --trials 100000 --workers 2 --repeats 3
-    python3 -m megasena hpc --backends c openmp --mode enumerate --workers 2 --repeats 1
+    python -m megasena hpc --trials 100000 --workers 2
+    python -m megasena hpc --mode enumerate --workers 2 --repeats 1
 
-Optional MPI and CUDA:
-    
-    make -C hpc mpi
-    make -C hpc cuda
+MPI e CUDA são opcionais. Experimentos pesados devem usar nós alocados. Veja [HPC](docs/HPC.md).
 
-See [HPC guide](docs/HPC.md). The new native module simulates and enumerates hits of one fixed experimental combination; it does not parallelize the whole historical/optimization pipeline. CUDA hardware validation requires a compatible GPU. No predictive advantage or Stargate benchmark claimed.
+## Documentação
+- [Usuário](docs/USER.md), [Administrador](docs/ADMIN.md), [Stargate](docs/STARGATE.md).
+- [Metodologia](docs/METHODOLOGY.md), [Avaliação](docs/EVALUATION.md), [Otimização](docs/OPTIMIZATION.md), [IA](docs/ML.md).
+- [Dashboard](docs/DASHBOARD.md), [Automação](docs/AUTOMATION.md), [Auditoria](docs/AUDIT.md), [Release](docs/RELEASE.md), [Histórico](CHANGELOG.md).
+
+## Aceite
+    bash scripts/acceptance.sh
+    PYTHON=.venv/bin/python NATIVE=1 EXACT=1 bash scripts/acceptance.sh
+
+A segunda linha requer recursos alocados e compiladores. Examine skips e evidências. A candidata ainda exige validação com dados oficiais e ambiente Stargate. Não há evidência de vantagem preditiva prospectiva. Não habilite os serviços antes do aceite.

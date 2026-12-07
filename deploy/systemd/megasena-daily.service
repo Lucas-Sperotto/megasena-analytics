@@ -1,0 +1,12 @@
+[Unit]
+Description=Mega-Sena scientific daily collection and pipeline
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/megasena-analytics
+ExecStart=/bin/bash %h/projects/megasena-analytics/scripts/daily.sh
+Nice=10
+CPUQuota=100%
+MemoryMax=1G
+TimeoutStartSec=3h
+UMask=0077
+NoNewPrivileges=true

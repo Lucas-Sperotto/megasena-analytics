@@ -45,4 +45,4 @@ class LabTests(unittest.TestCase):
         self.assertEqual(a["hits"],simulate(1000,2,42)["hits"])
     def test_audit(self):
         a=audit([(1,2,3,4,5,6)]*10,19,42)
-        self.assertTrue(0<a["p_monte_carlo"]<=1)
+        self.assertEqual(a["p_monte_carlo"],.05)

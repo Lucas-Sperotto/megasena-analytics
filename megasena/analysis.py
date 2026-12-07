@@ -3,6 +3,7 @@ from collections import Counter
 from itertools import combinations
 from math import comb
 import random
+import hashlib
 import statistics
 from concurrent.futures import ProcessPoolExecutor
 
@@ -121,11 +122,15 @@ def _simulate_chunk(args):
     counts = Counter(len(ticket.intersection(rng.sample(UNIVERSE,6))) for _ in range(trials))
     return dict(counts)
 
+def chunk_seed(seed,index):
+    """Domain-separated deterministic seed; no adjacent-seed chunk reuse."""
+    return int.from_bytes(hashlib.sha256(f"megasena-sim-v2:{seed}:{index}".encode()).digest(),"big")
+
 def simulate(trials,workers,seed):
     if not 1 <= workers <= 64 or trials < 1:
         raise ValueError("trials >= 1, workers 1..64")
     # Fixed chunk size and independent deterministic seeds; independent of workers.
-    chunks = [(min(10000,trials-i),seed+i//10000) for i in range(0,trials,10000)]
+    chunks = [(min(10000,trials-i),chunk_seed(seed,i//10000)) for i in range(0,trials,10000)]
     counts = Counter()
     if workers == 1:
         for c in map(_simulate_chunk,chunks): counts.update(c)
@@ -133,4 +138,4 @@ def simulate(trials,workers,seed):
         with ProcessPoolExecutor(max_workers=workers) as pool:
             for c in pool.map(_simulate_chunk,chunks): counts.update(c)
     return {"trials":trials,"seed":seed,"workers":workers,"hits":{k:counts[k] for k in range(7)},
-            "exact_probabilities":{k:probability(k) for k in range(7)}}
+            "exact_probabilities":{k:probability(k) for k in range(7)},"rng_protocol":"sha256-chunks-v2"}

@@ -4,8 +4,11 @@ import json
 import sqlite3
 import time
 import sys
+import math
+import re
 from datetime import datetime, timezone
 from pathlib import Path
+from contextlib import closing
 from urllib.request import Request, urlopen
 
 API = "https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena"
@@ -26,11 +29,26 @@ def connect(path):
     db.commit()
     return db
 
+def read_only(path):
+    """Open existing SQLite data without creating files or running migrations."""
+    db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True,timeout=10)
+    db.execute("PRAGMA query_only=ON")
+    return db
+
+def strict_integer(value):
+    if type(value) is int:
+        return value
+    if isinstance(value,str) and re.fullmatch(r"[0-9]{1,9}",value):
+        return int(value)
+    raise ValueError("Valor inteiro inválido")
+
 def normalize(obj):
-    contest = int(obj["numero"])
+    if not isinstance(obj,dict) or not isinstance(obj.get("listaDezenas"),list):
+        raise ValueError("Payload inválido")
+    contest = strict_integer(obj["numero"])
     date = datetime.strptime(obj["dataApuracao"], "%d/%m/%Y").date().isoformat()
-    nums = tuple(sorted(map(int, obj["listaDezenas"])))
-    if contest < 1 or len(nums) != 6 or len(set(nums)) != 6 or not all(1 <= n <= 60 for n in nums):
+    nums = tuple(sorted(map(strict_integer, obj["listaDezenas"])))
+    if not 1 <= contest <= 1_000_000 or len(nums) != 6 or len(set(nums)) != 6 or not all(1 <= n <= 60 for n in nums):
         raise ValueError("Concurso ou dezenas inválidos")
     return contest, date, nums
 
@@ -38,10 +56,12 @@ def store(db, obj, expected=None, source='api', transaction=True):
     contest, date, nums = normalize(obj)
     if expected is not None and contest != expected:
         raise ValueError("API retornou concurso diferente")
-    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
     digest = hashlib.sha256(raw.encode()).hexdigest()
     from contextlib import nullcontext
     with db if transaction else nullcontext():
+        if transaction:
+            db.execute("BEGIN IMMEDIATE")
         old = db.execute("SELECT date,numbers,raw,sha256,fetched_at FROM draws WHERE contest=?", (contest,)).fetchone()
         numbers = json.dumps(nums)
         if old and old[:2] != (date, numbers):
@@ -64,17 +84,25 @@ def fetch(contest=None, attempts=3):
         try:
             req = Request(url, headers={"Accept": "application/json", "User-Agent": "megasena-analytics/0.1 scientific research"})
             with urlopen(req, timeout=30) as response:
-                return json.loads(response.read(2_000_000))
-        except (OSError, ValueError) as exc:
+                raw=response.read(2_000_001)
+                if len(raw)>2_000_000: raise ValueError("Payload excede limite")
+                obj=json.loads(raw)
+                normalize(obj)
+                return obj
+        except (OSError, ValueError, KeyError, TypeError) as exc:
             if i == attempts - 1:
                 raise RuntimeError(f"Falha na API: {url}: {exc}") from exc
             time.sleep(2 ** (i+1))
 
 def sync(db, delay=0.5, limit=None):
-    if delay < 0.25:
+    if not math.isfinite(delay) or delay < 0.25:
         raise ValueError("Intervalo mínimo de 0,25 s")
     latest = fetch()
-    end = store(db, latest)
+    end = normalize(latest)[0]
+    local_max = db.execute("SELECT max(contest) FROM draws").fetchone()[0]
+    if local_max is not None and end < local_max:
+        raise ValueError("API retornou último concurso anterior à base local")
+    store(db, latest)
     present = {r[0] for r in db.execute("SELECT contest FROM draws")}
     missing = [i for i in range(1, end+1) if i not in present]
     for i in missing[:limit]:
@@ -94,7 +122,7 @@ def load(db, complete=True):
         result.append((contest, date, tuple(json.loads(numbers))))
     if not result:
         raise ValueError("Base vazia; execute sync")
-    if complete and [r[0] for r in result] != list(range(1,result[-1][0]+1)):
+    if complete and any(r[0]!=i for i,r in enumerate(result,1)):
         raise ValueError("Histórico incompleto; execute sync novamente")
     if any(a[1] > b[1] for a,b in zip(result,result[1:])):
         raise ValueError("Datas fora de ordem")

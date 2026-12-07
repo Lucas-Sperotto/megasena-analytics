@@ -1,7 +1,6 @@
 """Consolidated official workbook ingestion, provenance and exports."""
 import csv
 import hashlib
-import json
 import math
 import os
 import re
@@ -10,7 +9,7 @@ import unicodedata
 from datetime import date, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
-from .data import normalize, store, load
+from .data import normalize, store, load, strict_integer
 
 BULK_URL = "https://servicebus2.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
 MAX_BYTES = 25 * 1024 * 1024
@@ -37,7 +36,7 @@ def integer(v):
         raise ValueError("Valor inteiro ausente ou inválido")
     if isinstance(v,float) and (not math.isfinite(v) or not v.is_integer()):
         raise ValueError("Valor não inteiro")
-    return int(v)
+    return int(v) if isinstance(v,float) else strict_integer(v)
 
 def parse_rows(rows):
     positions = None
@@ -47,10 +46,15 @@ def parse_rows(rows):
             continue
         if positions is None:
             keys = {key(v):i for i,v in enumerate(row) if v is not None}
-            cols = ["concurso","datasorteio",*[f"bola{i}" for i in range(1,7)]]
-            if not set(cols)<=keys.keys():
+            aliases = [("concurso","numerodoconcurso","numeroconcurso"),
+                       ("datadosorteio","datasorteio","dataapuracao","datadaapuracao"),
+                       *[(f"bola{i}",f"dezena{i}") for i in range(1,7)]]
+            matches = [[keys[k] for k in group if k in keys] for group in aliases]
+            if any(not group for group in matches):
                 continue
-            positions = [keys[c] for c in cols]
+            if any(len(group)!=1 for group in matches):
+                raise ValueError("Cabeçalho ambíguo")
+            positions = [group[0] for group in matches]
             continue
         values = [row[i] if i<len(row) else None for i in positions]
         d = values[1]
@@ -61,7 +65,7 @@ def parse_rows(rows):
         if n in result:
             raise ValueError(f"Concurso duplicado no arquivo: {n}")
         result[n] = obj
-    if not result or sorted(result)!=list(range(1,max(result)+1)):
+    if not result or any(n!=i for i,n in enumerate(sorted(result),1)):
         raise ValueError("Planilha sem histórico contínuo desde concurso 1 ou cabeçalhos incompatíveis")
     normalized = [normalize(result[i]) for i in sorted(result)]
     if any(a[1]>b[1] for a,b in zip(normalized,normalized[1:])):
@@ -71,7 +75,10 @@ def parse_rows(rows):
 def import_workbook(db,path):
     import zipfile
     try:
+        import defusedxml  # required XML protection
         from openpyxl import load_workbook
+        from openpyxl.xml import DEFUSEDXML
+        if not DEFUSEDXML: raise RuntimeError("Proteção XML desativada")
     except ImportError as exc:
         raise RuntimeError("Instale requirements-bulk.txt no ambiente virtual") from exc
     path = Path(path)
@@ -88,6 +95,7 @@ def import_workbook(db,path):
         wb.close()
     # Single transaction: a conflicting historical record rolls back all rows.
     with db:
+        db.execute("BEGIN IMMEDIATE")
         for obj in objs:
             store(db,obj,source="xlsx:"+digest,transaction=False)
     return {"imported":len(objs),"last_contest":objs[-1]["numero"],"file_sha256":digest}

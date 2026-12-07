@@ -31,7 +31,7 @@ Teste pequeno no master:
 Para experimentos maiores use nó de computação; se Slurm estiver operacional, a partir da raiz:
     sbatch hpc/simulate.slurm
 
-A simulação não requer internet. Não utilize todos os núcleos do master. Ajuste recursos e tempo conforme as políticas do cluster. Não há suporte MPI/CUDA nesta versão.
+A simulação não requer internet. Não utilize todos os núcleos do master. Ajuste recursos e tempo conforme as políticas do cluster. MPI e CUDA estão disponíveis desde a v0.5, condicionados às ferramentas e ao hardware.
 
 ## Atualização v0.2
 Pare painel e coleta antes da atualização; preserve o banco usando sqlite3 backup.
@@ -55,3 +55,20 @@ Após git pull --ff-only, rode testes. Otimização não usa banco. Exemplo no m
 
 ## Atualização v0.5
 Após git pull --ff-only, make -C hpc cpu e testes. Execute benchmarks curtos no master com no máximo dois workers inicialmente. MPI e GPU são opcionais; confirme software, arquitetura e alocação. Consulte docs/HPC.md e scripts hpc/*.slurm. Nenhum serviço existente será alterado.
+
+## Atualização v0.6
+Após git pull --ff-only e testes, modelos uniforme e Bayes não exigem dependências. Para modelos clássicos, instale requirements-ml.txt em venv. XGBoost e PyTorch CPU são opcionais; prefira nó computacional. Consulte docs/ML.md. START=101 END=150 sbatch hpc/ml.slurm após configurar venv. Não há alterações em serviços.
+
+## Atualização v0.7
+
+Após integrar a versão, execute git pull --ff-only, testes e python3 -m megasena serve --port 8766 --reports reports. Use túnel SSH autorizado e confirme a porta disponível. O servidor permanece em 127.0.0.1, não altera Cloudflare, firewall, Docker ou outros serviços. Não publique este servidor diretamente. Consulte docs/DASHBOARD.md.
+
+## Atualização v0.8
+Execute testes antes de usar o pipeline. A coleta diária é opcional, não habilitada automaticamente. Use scripts/daily.sh com flock, após confirmar histórico completo e configuração. Para automação, prefira uma conta sem privilégios e um nó de computação para experimentos pesados. Consulte docs/AUTOMATION.md; nenhum serviço existente é modificado.
+
+## v0.9 — aceite antes de implantação
+Execute bash scripts/acceptance.sh e python3 -m megasena audit-db. Confira docs/AUDIT.md e registre os resultados de dependências opcionais, API real, MPI multinó, CUDA (se disponível), Slurm e systemd. Não habilite serviços até concluir testes pertinentes e backup. Confira a versão e o commit validados antes da implantação.
+
+## v1.0.0rc1
+
+Use a separate checkout or stop existing Mega-Sena processes before updating. Follow docs/ADMIN.md: preflight, local installation/test evidence, official source ingestion, read-only audit, backup and recovery drill, pipeline and private dashboard. Prepare user units only after manual smoke tests. No changes to the existing Stargate Control stack.

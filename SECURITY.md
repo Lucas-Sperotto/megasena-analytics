@@ -1,0 +1,2 @@
+# Segurança
+O laboratório é destinado a uma conta local confiável. O painel não tem autenticação própria e deve permanecer em loopback; acesso remoto apenas via túnel autorizado. Não publique dados privados, segredos, logs ou relatórios sensíveis. Relate vulnerabilidades privadamente ao mantenedor via canal de segurança do GitHub quando disponível. Não publique uma exploração antes de uma correção. A candidata RC1 não constitui release de produção certificada.
