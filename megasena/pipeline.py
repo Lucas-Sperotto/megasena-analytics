@@ -5,6 +5,7 @@ import os
 import platform
 import re
 import signal
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -132,8 +133,10 @@ def run_stage(args,db,output,log,timeout,workers):
     env=os.environ.copy()
     env.update(OMP_NUM_THREADS=str(workers),OPENBLAS_NUM_THREADS=str(workers),
                MKL_NUM_THREADS=str(workers),NUMEXPR_NUM_THREADS=str(workers))
-    command=[sys.executable,"-m","megasena","--db",str(db),*args]
     with tempfile.TemporaryDirectory(dir=Path(output).parent) as folder:
+        stage_db=Path(folder)/"stage.sqlite"
+        shutil.copyfile(db,stage_db)
+        command=[sys.executable,"-m","megasena","--db",str(stage_db),*args]
         out=Path(folder)/"stdout"; err=Path(folder)/"stderr"
         with out.open("wb") as stdout,err.open("wb") as stderr:
             proc=subprocess.Popen(command,cwd=ROOT,env=env,stdout=stdout,stderr=stderr,start_new_session=True)
@@ -206,10 +209,7 @@ def pipeline(db,run_id,settings=None,root="data/experiments",reports="reports",r
             started=time.monotonic()
             try:
                 run_stage(plan[stage],snap,output,directory/(stage+".log"),c["timeout_seconds"],c["workers"])
-                # CLI opens snapshot via normal SQLite connection; WAL mode may alter file header.
-                # Verify logical identity and refresh physical hash after a completed stage.
-                if dataset_digest(snapshot_rows(snap))!=m["dataset_sha256"]: raise ValueError("Snapshot lógico alterado")
-                m["snapshot_sha256"]=digest(snap)
+                if digest(snap)!=m["snapshot_sha256"]: raise ValueError("Snapshot alterado")
                 sha=digest(output)
                 atomic_write(public,output.read_bytes())
                 record.update(state="complete",sha256=sha,seconds=time.monotonic()-started,finished=now())
