@@ -1,4 +1,5 @@
 import csv
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
@@ -23,13 +24,14 @@ class V2(unittest.TestCase):
         self.assertAlmostEqual(adjust(p)["b"],.06)
         self.assertAlmostEqual(adjust(p,"bh")["c"],.04)
     def test_binomial(self):
-        self.assertEqual(binomial_pvalues(2,.5),[.5,1.,.5])
+        for actual,expected in zip(binomial_pvalues(2,.5),[.5,1.,.5]): self.assertAlmostEqual(actual,expected)
     def test_infer(self):
         d=infer([range(1,7),range(2,8)],9,42)
         self.assertEqual(len(d["numbers"]),60)
         self.assertEqual(len(d["pairs"]),1770)
         self.assertEqual(d,infer([range(1,7),range(2,8)],9,42))
         self.assertTrue(all(x["holm"]>=x["p"] for x in d["pairs"]))
+    @unittest.skipUnless(importlib.util.find_spec("openpyxl"),"optional XLSX dependency")
     def test_bulk_transaction_export_revisions(self):
         from openpyxl import Workbook
         with tempfile.TemporaryDirectory() as folder:
