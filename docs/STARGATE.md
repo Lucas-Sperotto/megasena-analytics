@@ -58,3 +58,7 @@ Após git pull --ff-only, make -C hpc cpu e testes. Execute benchmarks curtos no
 
 ## Atualização v0.6
 Após git pull --ff-only e testes, modelos uniforme e Bayes não exigem dependências. Para modelos clássicos, instale requirements-ml.txt em venv. XGBoost e PyTorch CPU são opcionais; prefira nó computacional. Consulte docs/ML.md. START=101 END=150 sbatch hpc/ml.slurm após configurar venv. Não há alterações em serviços.
+
+## Atualização v0.7
+
+Após integrar a versão, execute git pull --ff-only, testes e python3 -m megasena serve --port 8766 --reports reports. Use túnel SSH autorizado e confirme a porta disponível. O servidor permanece em 127.0.0.1, não altera Cloudflare, firewall, Docker ou outros serviços. Não publique este servidor diretamente. Consulte docs/DASHBOARD.md.

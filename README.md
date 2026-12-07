@@ -20,7 +20,7 @@ A primeira sincronização percorre todos os concursos individualmente, respeita
 
 ## Status
 
-v0.6.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Inclui também otimização combinatória, backends HPC e avaliação de modelos de aprendizado de máquina. Próximas versões: dashboard avançado, automação e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
+v0.7.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Inclui também otimização combinatória, backends HPC e avaliação de modelos de aprendizado de máquina. Inclui dashboard científico local. Próximas versões: automação e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
 
 English: reproducible statistical laboratory for Brazilian Mega-Sena draws. The uniform null model is the baseline; historical patterns are not forecasts. See the methodology for limitations.
 
@@ -76,3 +76,9 @@ See [HPC guide](docs/HPC.md). The new native module simulates and enumerates hit
     .venv/bin/python -m megasena anomaly --start 101 --end 150
 
 Optional XGBoost and PyTorch CPU: requirements-xgboost.txt and requirements-deep.txt. See [ML protocol](docs/ML.md). Marginal probabilities only, no joint draw distribution or predictive advantage claimed. Frozen historical window and chronological training. JSON forecasts, no serialized weights in this milestone. Use compute nodes for larger runs.
+
+## Novidades v0.7
+
+    python3 -m megasena serve --port 8766 --reports reports
+
+Open http://127.0.0.1:8766 (on the server or through an authorized SSH tunnel). Responsive read-only dashboard with light/dark/system theme, history, frequency map, cooccurrence/phi matrices, scientific report views and CSV/JSON downloads. Reports must be created by the CLI; the browser never runs experiments. No new dependencies. See [Dashboard](docs/DASHBOARD.md).

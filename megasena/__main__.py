@@ -17,7 +17,7 @@ def main():
     g = sub.add_parser("generate"); g.add_argument("--games",type=int,default=10); g.add_argument("--strategy",choices=STRATEGIES,default="uniform"); g.add_argument("--seed",type=int,default=42)
     b = sub.add_parser("backtest"); b.add_argument("--start",type=int,default=101); b.add_argument("--games",type=int,default=10); b.add_argument("--seed",type=int,default=42)
     m = sub.add_parser("simulate"); m.add_argument("--trials",type=int,default=100000); m.add_argument("--workers",type=int,default=1); m.add_argument("--seed",type=int,default=42)
-    w = sub.add_parser("serve"); w.add_argument("--port",type=int,default=8766)
+    w = sub.add_parser("serve"); w.add_argument("--port",type=int,default=8766); w.add_argument("--reports",default="reports")
     u = sub.add_parser("bulk"); u.add_argument("--file"); u.add_argument("--directory",default="data/sources")
     e = sub.add_parser("export"); e.add_argument("path")
     i = sub.add_parser("infer"); i.add_argument("--reps",type=int,default=999); i.add_argument("--seed",type=int,default=42)
@@ -81,7 +81,7 @@ def main():
         print(json.dumps(simulate(a.trials,a.workers,a.seed),indent=2)); return
     if a.cmd == "serve":
         from .web import serve
-        serve(a.db,a.port); return
+        serve(a.db,a.port,a.reports); return
     with closing(connect(a.db)) as db:
         if a.cmd == "sync":
             if a.limit is not None and a.limit < 1: p.error("--limit deve ser positivo")
