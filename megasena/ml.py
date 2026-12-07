@@ -16,7 +16,7 @@ def validate_history(history):
         if len(d)!=6 or len(set(d))!=6 or any(type(n)!=int or not 1<=n<=60 for n in d):
             raise ValueError("Sorteio inválido")
 
-def features(history,lookback=20):
+def features(history,lookback=20,include_sequences=True):
     """Row t uses only draws with index < t. Last row forecasts t=len(history)."""
     if not 2<=lookback<=100:
         raise ValueError("Lookback: 2..100")
@@ -36,8 +36,9 @@ def features(history,lookback=20):
                          float(t>0 and n in history[t-1]),
                          n/60,float(n%2==0)])
         result.append(row)
-        seq=[[float(n in history[i]) if i>=0 else 0.0 for n in range(1,61)] for i in range(t-lookback,t)]
-        sequences.append(seq)
+        if include_sequences:
+            # Shared bool objects avoid allocating millions of individual floats.
+            sequences.append([[i>=0 and n in history[i] for n in range(1,61)] for i in range(t-lookback,t)])
         if t==len(history): break
         targets.append([int(n in history[t]) for n in range(1,61)])
         for n in history[t]:
@@ -131,9 +132,9 @@ def evaluate_ml(rows,start,end,models=("uniform","bayes","logistic"),lookback=20
     if not 1<=refit<=1000 or not 20<=train_window<=5000 or not 0<=seed<2**32 or not 1<=epochs<=100 or not 1<=block<=end-start+1 or not 1<=reps<=10000:
         raise ValueError("Parâmetros de treinamento inválidos")
     history=[r[2] for r in rows[:end]]
-    x,s,y=features(history,lookback)
     required=set(models)
     if "ensemble" in required: required.update(ENSEMBLE)
+    x,s,y=features(history,lookback,include_sequences=bool(required.intersection(DEEP)))
     fitted={}; pred={m:[] for m in models}; traces=[]; train_end=None
     for t in range(start-1,end):
         if train_end is None or t-train_end>=refit:
@@ -150,7 +151,7 @@ def evaluate_ml(rows,start,end,models=("uniform","bayes","logistic"),lookback=20
                            "first_forecast_contest":t+1})
         p={}
         for name in sorted(required-{"ensemble"}):
-            p[name]=normalize(raw_prediction(name,t,x,s,y,fitted))
+            p[name]=[.1]*60 if name=="uniform" else normalize(raw_prediction(name,t,x,s,y,fitted))
         if "ensemble" in models:
             p["ensemble"]=[mean(p[m][j] for m in ENSEMBLE) for j in range(60)]
         for name in models: pred[name].append(p[name])
