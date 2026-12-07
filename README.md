@@ -20,7 +20,7 @@ A primeira sincronização percorre todos os concursos individualmente, respeita
 
 ## Status
 
-v0.3.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Próximas versões: modelos probabilísticos calibrados, otimização inteira, MPI/OpenMP/CUDA e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
+v0.4.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Próximas versões: modelos probabilísticos calibrados, otimização inteira, MPI/OpenMP/CUDA e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
 
 English: reproducible statistical laboratory for Brazilian Mega-Sena draws. The uniform null model is the baseline; historical patterns are not forecasts. See the methodology for limitations.
 
@@ -41,3 +41,16 @@ Para importar um XLSX previamente baixado no portal oficial, use bulk --file CAM
     python3 -m megasena scenario --cost 6 --prize4 1000 --prize5 50000 --prize6 10000000
 
 Scenario values are illustrative, not official prices/prizes. See [evaluation protocol](docs/EVALUATION.md) for frozen windows, optional finance CSV, paired bootstrap and limitations. On Slurm: START=101 END=200 sbatch hpc/evaluate.slurm. This module is sequential; Slurm requests one CPU. No predictive advantage established.
+
+## Novidades v0.4
+
+    python3 -m megasena optimize --games 10 --candidates 300 --method compare --exact-probabilities
+    python3 -m megasena optimize --numbers 1 2 3 4 5 6 7 8 --games 3 --candidates 28 --method exact
+
+Optional MILP solver:
+
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements-optimization.txt
+    .venv/bin/python -m megasena optimize --games 5 --candidates 60 --method milp --seconds 30
+
+See [combinatorial optimization](docs/OPTIMIZATION.md). The objective counts unique subsets, not prediction accuracy. Exact outcome union can consume memory; limited to 30 games. All portfolios are virtual experiments. No historical database required.

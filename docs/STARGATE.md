@@ -49,3 +49,6 @@ Se o download consolidado falhar, use arquivo oficial local (bulk --file) ou a c
 
 ## Atualização v0.3
 Interrompa processos anteriores, git pull --ff-only e execute testes. Sem migração adicional do banco. START=101 END=200 sbatch hpc/evaluate.slurm (ajuste intervalo). Resultados em reports/. Consulte docs/EVALUATION.md para dados financeiros opcionais. Sem alterações de rede ou serviços.
+
+## Atualização v0.4
+Após git pull --ff-only, rode testes. Otimização não usa banco. Exemplo no master: python3 -m megasena optimize --games 5 --candidates 60 --iterations 10 --method compare. Instale SciPy somente em venv para MILP; reserve nós de computação para instâncias maiores. Execute sbatch hpc/optimize.slurm se Slurm operacional. Não há alteração de rede ou serviços.
