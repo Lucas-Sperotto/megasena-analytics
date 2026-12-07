@@ -76,3 +76,5 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_acceptance.py -v
       - run: bash scripts/acceptance.sh
+      - run: python -m megasena.ops preflight
+      - run: bash -n scripts/install.sh scripts/daily.sh scripts/acceptance.sh

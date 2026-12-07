@@ -20,7 +20,7 @@ A primeira sincronização percorre todos os concursos individualmente, respeita
 
 ## Status
 
-v0.9.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Inclui também otimização combinatória, backends HPC e avaliação de modelos de aprendizado de máquina. Inclui dashboard científico local. Inclui orquestração de experimentos e snapshots. Próximas versões: auditoria integrada e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
+v1.0.0rc1: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Inclui também otimização combinatória, backends HPC e avaliação de modelos de aprendizado de máquina. Inclui dashboard científico local. Inclui orquestração de experimentos e snapshots. Candidata operacional: instalação, backup, restauração, saúde e serviços locais. Aceite pendente. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
 
 English: reproducible statistical laboratory for Brazilian Mega-Sena draws. The uniform null model is the baseline; historical patterns are not forecasts. See the methodology for limitations.
 
@@ -97,3 +97,16 @@ Pipeline local, etapas limitadas, snapshot SQLite, manifesto com parâmetros e h
     python3 -m megasena audit-db
 
 The acceptance runner uses a temporary synthetic history and records evidence locally; the second command reads the actual database without modification. Optional dependency checks, full native enumeration, real-source verification and Stargate deployment must be documented separately. See [audit and release gates](docs/AUDIT.md). No production deployment is authorized by this milestone.
+
+## v1.0.0rc1 — instalação e operação
+
+    bash scripts/install.sh core
+    .venv/bin/python -m megasena.ops preflight
+    .venv/bin/python -m megasena sync
+    .venv/bin/python -m megasena audit-db
+    .venv/bin/python -m megasena pipeline --id baseline-01
+    .venv/bin/python -m megasena serve
+
+Profiles: core (no extra packages), science (XLSX, MILP, classical ML), full (adds XGBoost, Parquet and CPU PyTorch). Optional native builds require system compilers installed by the administrator. No sudo, service activation, public binding or real bets. See [user guide](docs/USER.md), [administrator guide](docs/ADMIN.md), [release checklist](docs/RELEASE.md) and [audit](docs/AUDIT.md).
+
+This is a release candidate, not a validated production release. Previous main remains v0.5 until cumulative acceptance and integration. No actual Stargate deployment or official API verification has been performed.

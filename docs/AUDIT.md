@@ -43,3 +43,6 @@ Do not treat unavailable GitHub Actions as a passing test. If Actions remains un
 
 ## Operational constraints
 Trusted local report and experiment directories; no multi-user production server or authentication; no public exposure; no automatic install of packages or enabling of systemd/Slurm. The daily job and pipeline have separate cooperative locks; manual writers must be coordinated. Stage timeout and output checks are not hard memory limits. Use OS/scheduler quotas. SHA-256 detects accidental divergence, not malicious replacement of both payload and hash. No immutable external evidence store. No full dependency pinning or independent supply-chain scan yet. No real history or Stargate benchmark was executed during this review.
+
+## v1.0.0rc1 follow-up
+Operational tooling and a consolidated PR are prepared. Gates remain pending until evidence for the actual candidate is available. See docs/RELEASE.md. No production authorization or completed independent audit implied.

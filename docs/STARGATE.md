@@ -68,3 +68,7 @@ Execute testes antes de usar o pipeline. A coleta diária é opcional, não habi
 
 ## v0.9 — aceite antes de implantação
 Execute bash scripts/acceptance.sh e python3 -m megasena audit-db. Confira docs/AUDIT.md e registre os resultados de dependências opcionais, API real, MPI multinó, CUDA (se disponível), Slurm e systemd. Não habilite serviços até concluir testes pertinentes e backup. A main pode estar atrás desta branch enquanto o CI estiver indisponível.
+
+## v1.0.0rc1
+
+Use a separate checkout or stop existing Mega-Sena processes before updating. Follow docs/ADMIN.md: preflight, local installation/test evidence, official source ingestion, read-only audit, backup and recovery drill, pipeline and private dashboard. Prepare user units only after manual smoke tests. No changes to the existing Stargate Control stack.

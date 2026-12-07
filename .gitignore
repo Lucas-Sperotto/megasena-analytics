@@ -8,3 +8,7 @@ reports/
 
 /hpc/bin/
 megasena-*.out
+
+.venv/
+/backups/
+/var/
