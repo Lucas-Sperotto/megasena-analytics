@@ -66,7 +66,28 @@ def main():
     an.add_argument("--end",type=int,required=True)
     an.add_argument("--train-window",type=int,default=500)
     an.add_argument("--seed",type=int,default=42)
+    pl = sub.add_parser("pipeline")
+    pl.add_argument("--id",required=True)
+    pl.add_argument("--config")
+    pl.add_argument("--root",default="data/experiments")
+    pl.add_argument("--reports",default="reports")
+    pl.add_argument("--resume",action="store_true")
+    pc = sub.add_parser("compare-runs")
+    pc.add_argument("first"); pc.add_argument("second")
+    pc.add_argument("--root",default="data/experiments")
     a = p.parse_args()
+    if a.cmd == "pipeline":
+        import signal
+        from .pipeline import pipeline,config
+        def terminate(signum,frame): raise InterruptedError("Pipeline interrompido")
+        old=signal.signal(signal.SIGTERM,terminate)
+        try:
+            settings=config(a.config) if a.config or not a.resume else None
+            print(json.dumps(pipeline(a.db,a.id,settings,a.root,a.reports,a.resume),indent=2,ensure_ascii=False)); return
+        finally: signal.signal(signal.SIGTERM,old)
+    if a.cmd == "compare-runs":
+        from .pipeline import compare_runs
+        print(json.dumps(compare_runs(a.root,a.first,a.second),indent=2,ensure_ascii=False)); return
     if a.cmd == "hpc":
         from .hpc import benchmark,TOTAL
         trials = a.trials if a.trials is not None else (TOTAL if a.mode=="enumerate" else 100000)

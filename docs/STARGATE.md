@@ -62,3 +62,6 @@ Após git pull --ff-only e testes, modelos uniforme e Bayes não exigem dependê
 ## Atualização v0.7
 
 Após integrar a versão, execute git pull --ff-only, testes e python3 -m megasena serve --port 8766 --reports reports. Use túnel SSH autorizado e confirme a porta disponível. O servidor permanece em 127.0.0.1, não altera Cloudflare, firewall, Docker ou outros serviços. Não publique este servidor diretamente. Consulte docs/DASHBOARD.md.
+
+## Atualização v0.8
+Execute testes antes de usar o pipeline. A coleta diária é opcional, não habilitada automaticamente. Use scripts/daily.sh com flock, após confirmar histórico completo e configuração. Para automação, prefira uma conta sem privilégios e um nó de computação para experimentos pesados. Consulte docs/AUTOMATION.md; nenhum serviço existente é modificado.
