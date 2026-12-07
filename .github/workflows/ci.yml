@@ -33,3 +33,31 @@ jobs:
       - run: python -m megasena hpc --backends c cpp openmp mpi --mode enumerate --trials 50063860 --workers 2 --repeats 1 > /tmp/exact.json
         env:
           OMPI_MCA_rmaps_base_oversubscribe: '1'
+  ml-classical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-xgboost.txt
+      - run: python -m unittest discover -s tests -p test_ml.py -v
+  ml-deep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-deep.txt
+      - run: python -m unittest discover -s tests -p test_ml.py -v

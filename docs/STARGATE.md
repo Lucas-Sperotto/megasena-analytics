@@ -55,3 +55,6 @@ Após git pull --ff-only, rode testes. Otimização não usa banco. Exemplo no m
 
 ## Atualização v0.5
 Após git pull --ff-only, make -C hpc cpu e testes. Execute benchmarks curtos no master com no máximo dois workers inicialmente. MPI e GPU são opcionais; confirme software, arquitetura e alocação. Consulte docs/HPC.md e scripts hpc/*.slurm. Nenhum serviço existente será alterado.
+
+## Atualização v0.6
+Após git pull --ff-only e testes, modelos uniforme e Bayes não exigem dependências. Para modelos clássicos, instale requirements-ml.txt em venv. XGBoost e PyTorch CPU são opcionais; prefira nó computacional. Consulte docs/ML.md. START=101 END=150 sbatch hpc/ml.slurm após configurar venv. Não há alterações em serviços.

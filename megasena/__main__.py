@@ -49,6 +49,23 @@ def main():
     hp.add_argument("--repeats",type=int,default=3)
     hp.add_argument("--timeout",type=int,default=3600)
     hp.add_argument("--launcher",choices=["mpirun","srun"],default="mpirun")
+    from .ml import MODELS
+    ml = sub.add_parser("ml")
+    ml.add_argument("--start",type=int,required=True)
+    ml.add_argument("--end",type=int,required=True)
+    ml.add_argument("--models",nargs="+",choices=MODELS,default=["uniform","bayes","logistic"])
+    ml.add_argument("--lookback",type=int,default=20)
+    ml.add_argument("--refit",type=int,default=50)
+    ml.add_argument("--train-window",type=int,default=500)
+    ml.add_argument("--seed",type=int,default=42)
+    ml.add_argument("--epochs",type=int,default=5)
+    ml.add_argument("--bootstrap-reps",type=int,default=399)
+    ml.add_argument("--block",type=int,default=10)
+    an = sub.add_parser("anomaly")
+    an.add_argument("--start",type=int,required=True)
+    an.add_argument("--end",type=int,required=True)
+    an.add_argument("--train-window",type=int,default=500)
+    an.add_argument("--seed",type=int,default=42)
     a = p.parse_args()
     if a.cmd == "hpc":
         from .hpc import benchmark,TOTAL
@@ -89,6 +106,12 @@ def main():
                 from .evaluation import evaluate,read_finance
                 out = evaluate(rows,a.start,a.end,a.games,a.seeds,a.bootstrap_reps,a.block,a.bootstrap_seed,
                                a.strategies,read_finance(a.finance) if a.finance else None)
+            elif a.cmd == "ml":
+                from .ml import evaluate_ml
+                out = evaluate_ml(rows,a.start,a.end,a.models,a.lookback,a.refit,a.train_window,a.seed,a.epochs,a.bootstrap_reps,a.block)
+            elif a.cmd == "anomaly":
+                from .ml import anomaly
+                out = anomaly(rows,a.start,a.end,a.train_window,a.seed)
             else:
                 out = backtest(rows,a.start,a.games,a.seed)
     print(json.dumps(out,ensure_ascii=False,indent=2))

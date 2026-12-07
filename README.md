@@ -20,7 +20,7 @@ A primeira sincronização percorre todos os concursos individualmente, respeita
 
 ## Status
 
-v0.5.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Próximas versões: modelos probabilísticos calibrados, otimização inteira, MPI/OpenMP/CUDA e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
+v0.6.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Inclui também otimização combinatória, backends HPC e avaliação de modelos de aprendizado de máquina. Próximas versões: dashboard avançado, automação e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
 
 English: reproducible statistical laboratory for Brazilian Mega-Sena draws. The uniform null model is the baseline; historical patterns are not forecasts. See the methodology for limitations.
 
@@ -67,3 +67,12 @@ Optional MPI and CUDA:
     make -C hpc cuda
 
 See [HPC guide](docs/HPC.md). The new native module simulates and enumerates hits of one fixed experimental combination; it does not parallelize the whole historical/optimization pipeline. CUDA hardware validation requires a compatible GPU. No predictive advantage or Stargate benchmark claimed.
+
+## Novidades v0.6
+
+    python3 -m megasena ml --start 101 --end 150 --models uniform bayes
+    .venv/bin/python -m pip install -r requirements-ml.txt
+    .venv/bin/python -m megasena ml --start 101 --end 150 --models uniform bayes logistic forest mlp ensemble
+    .venv/bin/python -m megasena anomaly --start 101 --end 150
+
+Optional XGBoost and PyTorch CPU: requirements-xgboost.txt and requirements-deep.txt. See [ML protocol](docs/ML.md). Marginal probabilities only, no joint draw distribution or predictive advantage claimed. Frozen historical window and chronological training. JSON forecasts, no serialized weights in this milestone. Use compute nodes for larger runs.
