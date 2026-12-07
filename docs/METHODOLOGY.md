@@ -24,3 +24,6 @@ infer testa globalmente frequência, distribuição de interseções consecutiva
 
 ## v0.3
 See [Evaluation protocol](EVALUATION.md): repeated-seed chronological evaluation, frozen end, paired contest-block intervals and optional explicitly sourced financial scenarios. No prospective validation or actual payout counterfactual yet performed.
+
+## v0.4
+See [Combinatorial optimization](OPTIMIZATION.md) for finite candidate pools, covering designs, weighted multiobjective optimization, exact enumeration, MILP and exact union probabilities. The model assumes uniform draws and does not infer a predictive edge.
