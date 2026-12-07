@@ -16,3 +16,8 @@ Fonte primária: https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena.
 - v0.4: otimização combinatória exata/heurística e comparação por orçamento.
 - v0.5: MPI, OpenMP, CUDA, benchmarks e integração Slurm.
 - v0.6: modelos probabilísticos e ML comparados com baseline uniforme.
+
+## Protocolo v0.2
+A importação em lote aceita cabeçalhos Concurso, Data Sorteio e Bola1 a Bola6 (normalizados). Preserva o XLSX baixado por SHA-256 e registra a origem das linhas; cada importação é atômica e conflitos não substituem dados existentes. O JSON de uma linha XLSX é uma projeção, não um payload original da API. A tabela revisions registra versões observadas; dados legados são registrados ao reencontrar o concurso, não há reconstrução retroativa de payloads perdidos. O comando sync preenche lacunas e consulta o último concurso, mas não verifica todos os concursos em duas fontes automaticamente.
+
+infer testa globalmente frequência, distribuição de interseções consecutivas e máximo desvio de coocorrência temporal por dezena. Cada réplica sorteia uniformemente seis sem reposição, preservando dependências dentro do concurso. Holm controla FWER na família dos três testes globais. Testes individuais exatos binomiais usam p=0,1 para dezenas e p=15/1770 para duplas, com Holm separadamente nas famílias de 60 e 1770. BH é apresentado somente como exploração: suas condições sob dependência não foram demonstradas. Não há controle global entre famílias. Valores-p não medem capacidade preditiva. A resolução dos testes Monte Carlo é 1/(R+1). As simulações são sequenciais nesta versão; usar nó computacional para muitas réplicas.

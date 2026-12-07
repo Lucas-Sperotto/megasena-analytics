@@ -3,6 +3,7 @@ import hashlib
 import json
 import sqlite3
 import time
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -18,6 +19,11 @@ def connect(path):
         contest INTEGER PRIMARY KEY, date TEXT NOT NULL,
         numbers TEXT NOT NULL, raw TEXT NOT NULL, sha256 TEXT NOT NULL,
         fetched_at TEXT NOT NULL)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS revisions (
+        contest INTEGER NOT NULL, sha256 TEXT NOT NULL, source TEXT NOT NULL,
+        raw TEXT NOT NULL, fetched_at TEXT NOT NULL,
+        PRIMARY KEY(contest,sha256,source))""")
+    db.commit()
     return db
 
 def normalize(obj):
@@ -28,19 +34,28 @@ def normalize(obj):
         raise ValueError("Concurso ou dezenas inválidos")
     return contest, date, nums
 
-def store(db, obj, expected=None):
+def store(db, obj, expected=None, source='api', transaction=True):
     contest, date, nums = normalize(obj)
     if expected is not None and contest != expected:
         raise ValueError("API retornou concurso diferente")
     raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(raw.encode()).hexdigest()
-    with db:
-        old = db.execute("SELECT date,numbers FROM draws WHERE contest=?", (contest,)).fetchone()
+    from contextlib import nullcontext
+    with db if transaction else nullcontext():
+        old = db.execute("SELECT date,numbers,raw,sha256,fetched_at FROM draws WHERE contest=?", (contest,)).fetchone()
         numbers = json.dumps(nums)
-        if old and old != (date, numbers):
+        if old and old[:2] != (date, numbers):
             raise ValueError(f"Conflito no concurso {contest}: revisão manual necessária")
-        db.execute("INSERT OR REPLACE INTO draws VALUES (?,?,?,?,?,?)",
-                   (contest, date, numbers, raw, digest, datetime.now(timezone.utc).isoformat()))
+        now = datetime.now(timezone.utc).isoformat()
+        if old:
+            known = db.execute("SELECT 1 FROM revisions WHERE contest=? AND sha256=?", (contest,old[3])).fetchone()
+            if not known:
+                db.execute("INSERT OR IGNORE INTO revisions VALUES (?,?,?,?,?)", (contest,old[3],"legacy",old[2],old[4]))
+        db.execute("INSERT OR IGNORE INTO revisions VALUES (?,?,?,?,?)", (contest,digest,source,raw,now))
+        # Never replace richer API payloads with projected spreadsheet rows.
+        if not old or source == "api":
+            db.execute("INSERT OR REPLACE INTO draws VALUES (?,?,?,?,?,?)",
+                       (contest, date, numbers, raw, digest, now))
     return contest
 
 def fetch(contest=None, attempts=3):
@@ -66,7 +81,7 @@ def sync(db, delay=0.5, limit=None):
         time.sleep(delay)
         store(db, fetch(i), i)
         if i % 100 == 0:
-            print(f"Importado até {i}", flush=True)
+            print(f"Importado até {i}", flush=True, file=sys.stderr)
     return {"latest": end, "remaining": sum(1 for i in range(1,end+1) if not db.execute("SELECT 1 FROM draws WHERE contest=?", (i,)).fetchone())}
 
 def load(db, complete=True):

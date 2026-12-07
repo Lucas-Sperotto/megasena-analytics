@@ -20,6 +20,18 @@ A primeira sincronização percorre todos os concursos individualmente, respeita
 
 ## Status
 
-v0.1.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Próximas versões: ingestão em lote oficial, verificação cruzada de fontes, modelos probabilísticos calibrados, inferência adicional, otimização inteira, MPI/OpenMP/CUDA e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
+v0.2.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Próximas versões: modelos probabilísticos calibrados, otimização inteira, MPI/OpenMP/CUDA e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
 
 English: reproducible statistical laboratory for Brazilian Mega-Sena draws. The uniform null model is the baseline; historical patterns are not forecasts. See the methodology for limitations.
+
+## Novidades v0.2
+Para carga consolidada, crie um ambiente virtual opcional:
+
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements-bulk.txt
+    .venv/bin/python -m megasena bulk
+    .venv/bin/python -m megasena sync
+    python3 -m megasena infer --reps 999 --seed 42
+    python3 -m megasena export reports/draws.csv
+
+Para importar um XLSX previamente baixado no portal oficial, use bulk --file CAMINHO. Para Parquet, instale requirements-parquet.txt no ambiente virtual e execute export reports/draws.parquet com seu Python. O endpoint e o formato real do arquivo precisam de verificação operacional; a API incremental continua disponível como fallback. Não há necessidade de instalar dependências para as demais funcionalidades.
