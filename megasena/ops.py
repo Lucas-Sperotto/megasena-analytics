@@ -179,7 +179,8 @@ def main():
     elif a.cmd=="verify-backup": result=verify_backup(a.directory)
     elif a.cmd=="restore": result=restore(a.directory,a.destination)
     else: result=prepare_services(a.directory,a.port)
-    print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
+    from .provenance import provenance
+    print(json.dumps({**result,"provenance":provenance()},ensure_ascii=False,indent=2,allow_nan=False))
     if a.cmd=="health" and not result["healthy"]: return 1
     if a.cmd=="preflight" and (not result["linux"] or not result["python_supported"]): return 1
     return 0

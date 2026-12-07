@@ -9,7 +9,7 @@ from megasena.bulk import parse_rows,import_workbook,export
 from megasena.data import connect,store,load
 from megasena.inference import adjust,binomial_pvalues,infer
 
-HEADER=["Concurso","Data Sorteio",*[f"Bola{i}" for i in range(1,7)]]
+HEADER=["Concurso","Data do Sorteio",*[f"Bola{i}" for i in range(1,7)]]
 ROWS=[HEADER,[2,datetime(2020,1,2),2,3,4,5,6,7],[1,"01/01/2020",1,2,3,4,5,6]]
 
 class V2(unittest.TestCase):
@@ -31,7 +31,7 @@ class V2(unittest.TestCase):
         self.assertEqual(len(d["pairs"]),1770)
         self.assertEqual(d,infer([range(1,7),range(2,8)],9,42))
         self.assertTrue(all(x["holm"]>=x["p"] for x in d["pairs"]))
-    @unittest.skipUnless(importlib.util.find_spec("openpyxl"),"optional XLSX dependency")
+    @unittest.skipUnless(importlib.util.find_spec("openpyxl") and importlib.util.find_spec("defusedxml"),"optional XLSX dependency")
     def test_bulk_transaction_export_revisions(self):
         from openpyxl import Workbook
         with tempfile.TemporaryDirectory() as folder:

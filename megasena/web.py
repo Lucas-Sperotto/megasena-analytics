@@ -1,5 +1,6 @@
 """Read-only loopback server. Never starts experiments or mutates the database."""
 import sqlite3
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
@@ -21,7 +22,7 @@ def make_server(path,port=8766,reports="reports"):
             self.end_headers()
             self.wfile.write(body)
         def do_GET(self):
-            if self.headers.get("Host","") not in (f"127.0.0.1:{self.server.server_port}",f"localhost:{self.server.server_port}"):
+            if not re.fullmatch(r"(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?",self.headers.get("Host",""),re.IGNORECASE):
                 self.reply(403,"Host inválido","text/plain; charset=utf-8"); return
             if len(self.path)>2048:
                 self.reply(414,"URL longa","text/plain; charset=utf-8"); return

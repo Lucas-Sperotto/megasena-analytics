@@ -45,9 +45,10 @@ def metrics(draws):
     n=len(draws)
     counts=Counter(x for d in draws for x in d)
     marginal=sum((counts[x]-n/10)**2/(n/10) for x in UNIVERSE)
-    overlap=Counter(len(a&b) for a,b in zip(draws,draws[1:]))
-    expected=[(n-1)*probability(k) for k in range(7)]
-    serial=sum((overlap[k]-expected[k])**2/expected[k] for k in range(7))
+    overlap=Counter(min(4,len(a&b)) for a,b in zip(draws,draws[1:]))
+    expected=[(n-1)*probability(k) for k in range(4)]
+    expected.append((n-1)*sum(probability(k) for k in range(4,7)))
+    serial=sum((overlap[k]-expected[k])**2/expected[k] for k in range(5))
     # Maximum centered lag-1 occurrence count over all 60 numbers.
     same=Counter(x for a,b in zip(draws,draws[1:]) for x in a&b)
     lag=max(abs(same[x]-(n-1)*0.01) for x in UNIVERSE)
@@ -71,7 +72,7 @@ def infer(history,reps=999,seed=42):
         raw={k:table[counts[k]] for k in keys}
         holm=adjust(raw); bh=adjust(raw,"bh")
         return [{"key":k,"count":counts[k],"expected":n*expected,"p":raw[k],"holm":holm[k],"bh_exploratory":bh[k]} for k in keys]
-    return {"draws":n,"replicates":reps,"seed":seed,"resolution":1/(reps+1),
+    return {"protocol_version":"overlap-pooled-v2","overlap_bins":["0","1","2","3","4+"],"draws":n,"replicates":reps,"seed":seed,"resolution":1/(reps+1),
             "global_tests":{k:{"statistic":v,"p":p[k],"holm":corrected[k]} for k,v in observed.items()},
             "numbers":family(f,list(UNIVERSE),0.1),
             "pairs":family(pair,list(combinations(UNIVERSE,2)),comb(6,2)/comb(60,2)),

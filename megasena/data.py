@@ -8,6 +8,7 @@ import math
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from contextlib import closing
 from urllib.request import Request, urlopen
 
 API = "https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena"
@@ -26,6 +27,12 @@ def connect(path):
         raw TEXT NOT NULL, fetched_at TEXT NOT NULL,
         PRIMARY KEY(contest,sha256,source))""")
     db.commit()
+    return db
+
+def read_only(path):
+    """Open existing SQLite data without creating files or running migrations."""
+    db=sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True,timeout=10)
+    db.execute("PRAGMA query_only=ON")
     return db
 
 def strict_integer(value):

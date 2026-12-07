@@ -31,7 +31,7 @@ Teste pequeno no master:
 Para experimentos maiores use nó de computação; se Slurm estiver operacional, a partir da raiz:
     sbatch hpc/simulate.slurm
 
-A simulação não requer internet. Não utilize todos os núcleos do master. Ajuste recursos e tempo conforme as políticas do cluster. Não há suporte MPI/CUDA nesta versão.
+A simulação não requer internet. Não utilize todos os núcleos do master. Ajuste recursos e tempo conforme as políticas do cluster. MPI e CUDA estão disponíveis desde a v0.5, condicionados às ferramentas e ao hardware.
 
 ## Atualização v0.2
 Pare painel e coleta antes da atualização; preserve o banco usando sqlite3 backup.
@@ -67,7 +67,7 @@ Após integrar a versão, execute git pull --ff-only, testes e python3 -m megase
 Execute testes antes de usar o pipeline. A coleta diária é opcional, não habilitada automaticamente. Use scripts/daily.sh com flock, após confirmar histórico completo e configuração. Para automação, prefira uma conta sem privilégios e um nó de computação para experimentos pesados. Consulte docs/AUTOMATION.md; nenhum serviço existente é modificado.
 
 ## v0.9 — aceite antes de implantação
-Execute bash scripts/acceptance.sh e python3 -m megasena audit-db. Confira docs/AUDIT.md e registre os resultados de dependências opcionais, API real, MPI multinó, CUDA (se disponível), Slurm e systemd. Não habilite serviços até concluir testes pertinentes e backup. A main pode estar atrás desta branch enquanto o CI estiver indisponível.
+Execute bash scripts/acceptance.sh e python3 -m megasena audit-db. Confira docs/AUDIT.md e registre os resultados de dependências opcionais, API real, MPI multinó, CUDA (se disponível), Slurm e systemd. Não habilite serviços até concluir testes pertinentes e backup. Confira a versão e o commit validados antes da implantação.
 
 ## v1.0.0rc1
 

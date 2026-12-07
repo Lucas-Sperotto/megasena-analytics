@@ -1,7 +1,6 @@
 """Consolidated official workbook ingestion, provenance and exports."""
 import csv
 import hashlib
-import json
 import math
 import os
 import re
@@ -47,10 +46,15 @@ def parse_rows(rows):
             continue
         if positions is None:
             keys = {key(v):i for i,v in enumerate(row) if v is not None}
-            cols = ["concurso","datasorteio",*[f"bola{i}" for i in range(1,7)]]
-            if not set(cols)<=keys.keys():
+            aliases = [("concurso","numerodoconcurso","numeroconcurso"),
+                       ("datadosorteio","datasorteio","dataapuracao","datadaapuracao"),
+                       *[(f"bola{i}",f"dezena{i}") for i in range(1,7)]]
+            matches = [[keys[k] for k in group if k in keys] for group in aliases]
+            if any(not group for group in matches):
                 continue
-            positions = [keys[c] for c in cols]
+            if any(len(group)!=1 for group in matches):
+                raise ValueError("Cabeçalho ambíguo")
+            positions = [group[0] for group in matches]
             continue
         values = [row[i] if i<len(row) else None for i in positions]
         d = values[1]
@@ -71,7 +75,10 @@ def parse_rows(rows):
 def import_workbook(db,path):
     import zipfile
     try:
+        import defusedxml  # required XML protection
         from openpyxl import load_workbook
+        from openpyxl.xml import DEFUSEDXML
+        if not DEFUSEDXML: raise RuntimeError("Proteção XML desativada")
     except ImportError as exc:
         raise RuntimeError("Instale requirements-bulk.txt no ambiente virtual") from exc
     path = Path(path)

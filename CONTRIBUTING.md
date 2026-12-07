@@ -1,0 +1,2 @@
+# Contribuição
+Abra issue ou PR com motivação, protocolo científico, testes de regressão e evidências do commit exato. Execute bash scripts/acceptance.sh; explicite testes pulados. Mudanças estatísticas devem manter referência uniforme, prevenção de vazamento temporal e proveniência. Exija revisão independente e CI verde antes do merge; se CI indisponível, registre o bloqueio, não burle proteções. Não inclua dados locais, credenciais, binários ou relatórios privados. Licença GPL-3.0.

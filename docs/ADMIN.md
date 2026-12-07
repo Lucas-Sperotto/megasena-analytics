@@ -53,7 +53,7 @@ As unidades geradas usam a base padrão no diretório do repositório e porta se
     systemctl --user enable --now megasena-daily.timer
     systemctl --user list-timers
 
-Use apenas depois do aceite. Se já existem unidades, inspecione e atualize deliberadamente. O timer usa 04h do host, com atraso até 15 min. Limites dependem de cgroups; não habilite linger automaticamente. Para parar:
+Use apenas depois do aceite. Se já existem unidades, inspecione e atualize deliberadamente. O timer usa 04h do host, com atraso até 15 min. Limites dependem de cgroups; sem linger, serviços de usuário podem parar após logout e timers não disparar; só o administrador pode autorizar loginctl enable-linger para a conta apropriada. Não habilite automaticamente. Para parar:
     systemctl --user disable --now megasena-daily.timer megasena-dashboard.service
     systemctl --user stop megasena-daily.service
 

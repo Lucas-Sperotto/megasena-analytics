@@ -97,6 +97,13 @@ def benchmark(backends,mode,trials,seed,workers=2,repeats=3,timeout=3600,bin_dir
     if not backends or len(set(backends))!=len(backends) or not 1<=repeats<=20:
         raise ValueError("Backends distintos; 1..20 repetições")
     reports={}; reference=None
+    try: available=len(os.sched_getaffinity(0))
+    except AttributeError: available=os.cpu_count()
+    warnings=[]
+    if available and workers>available and "openmp" in backends:
+        warnings.append("OpenMP workers excedem CPUs disponíveis por afinidade")
+    if "mpi" in backends:
+        warnings.append("MPI: confirme slots e topologia; CPUs locais não descrevem toda a alocação multinó")
     for backend in backends:
         runs=[]
         for _ in range(repeats):
@@ -113,8 +120,21 @@ def benchmark(backends,mode,trials,seed,workers=2,repeats=3,timeout=3600,bin_dir
     for backend,r in reports.items():
         s=base/r["median_seconds"] if r["median_seconds"]>0 else None
         r["speedup_vs_baseline"]=s
-        r["cpu_efficiency"]=s/r["runs"][0]["workers"] if s is not None and baseline in ("c","cpp") and backend in ("openmp","mpi") else None
+        r["cpu_efficiency"]=None
+        r["parallel_speedup"]=None
+        if backend in ("openmp","mpi"):
+            actual={v["workers"] for v in r["runs"]}
+            if len(actual)!=1: raise RuntimeError("Quantidade de workers variou entre repetições")
+            p=actual.pop()
+            single=r["runs"] if p==1 else [run(backend,mode,trials,seed,1,timeout,bin_dir,launcher) for _ in range(repeats)]
+            if any(v["hits"]!=reference or v["workers"]!=1 for v in single):
+                raise RuntimeError("Baseline de um worker inválido")
+            single_seconds=statistics.median(v["seconds"] for v in single)
+            parallel_speedup=single_seconds/r["median_seconds"] if r["median_seconds"]>0 and single_seconds>0 else None
+            r.update(single_worker_seconds=single_seconds,single_worker_runs=single,
+                     parallel_speedup=parallel_speedup,
+                     cpu_efficiency=parallel_speedup/p if parallel_speedup is not None else None)
     return {"version":"0.5","mode":mode,"trials":trials,"seed":seed,"baseline":baseline,
             "histogram_agreement":True,"hits":reference,"platform":platform.platform(),
-            "processor":platform.processor(),"logical_cpus":os.cpu_count(),"results":reports,
+            "processor":platform.processor(),"logical_cpus":os.cpu_count(),"available_local_cpus":available,"warnings":warnings,"protocol_version":"same-binary-scaling-v2","results":reports,
             "note":"Kernel and wall times differ; CUDA workers are launched threads, not CPU cores. Histogram equality is not proof of RNG independence."}

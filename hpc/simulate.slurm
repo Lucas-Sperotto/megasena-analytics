@@ -6,4 +6,5 @@
 #SBATCH --output=megasena-%j.out
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR}"
-python3 -m megasena simulate --trials 1000000 --workers "${SLURM_CPUS_PER_TASK}" --seed 42
+mkdir -p reports
+python3 -m megasena simulate --trials 1000000 --workers "${SLURM_CPUS_PER_TASK}" --seed 42 > "reports/simulate-${SLURM_JOB_ID}.json"

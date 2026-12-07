@@ -13,7 +13,7 @@ Only features with positive weights are modeled. The coverage objective is recom
 A full k-cover guarantees at least k matches conditional on at least k of the drawn numbers belonging to U. Partial coverage is not a guarantee. Coverage fraction is not the probability of winning a lower prize. The exact-probabilities flag enumerates the union of 60-number draw outcomes having at least 4, at least 5, or 6 matches to any ticket, using integer bit masks to avoid double-counting. The three events are nested; at least four includes five and six. Divide the count by C(60,6). Cap: 30 tickets per portfolio; memory grows with union size. Jackpot chance is always m/C(60,6) for distinct tickets. Exact probabilities assume uniform draws and do not imply positive return.
 
 ## Experiments
-    python3 -m megasena optimize --games 10 --candidates 300 --method compare --iterations 100 --seed 42 --exact-probabilities
+    python3 -m megasena optimize --numbers 1 2 3 4 5 6 7 8 9 10 11 12 --games 10 --candidates 300 --weights 1 2 1 1 --method compare --iterations 100 --seed 42
     python3 -m megasena optimize --numbers 1 2 3 4 5 6 7 8 --games 3 --candidates 28 --method exact --weights 0 0 1 1
 
 Repeat multiple seeds and report candidate pool, weights, computation budgets and objective/coverage, not only the best run. No historical selection or prospective evaluation in this module; v0.3 evaluates the original strategies, not these new methods. CLI compare includes uniform, greedy, genetic and anneal; exact and MILP run separately. The exact event counter may use substantial memory; use compute nodes for larger comparisons.

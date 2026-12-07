@@ -4,9 +4,17 @@ import json
 import os
 import random
 from contextlib import closing
-from pathlib import Path
-from .data import connect, load, sync
+import sqlite3
+import sys
+import subprocess
+from .data import connect, read_only, load, sync
 from .analysis import describe, audit, generate, coverage, backtest, simulate, STRATEGIES, TOTAL
+
+def emit(result):
+    from .provenance import provenance
+    out=dict(result)
+    out["provenance"]=provenance()
+    print(json.dumps(out,ensure_ascii=False,indent=2,allow_nan=False))
 
 def main():
     p = argparse.ArgumentParser(description="Mega-Sena Analytics: laboratório científico, sem apostas.")
@@ -41,7 +49,7 @@ def main():
     opt.add_argument("--exact-probabilities",action="store_true")
     from .hpc import BACKENDS
     hp = sub.add_parser("hpc")
-    hp.add_argument("--backends",nargs="+",choices=BACKENDS,default=["python","c","cpp","openmp"])
+    hp.add_argument("--backends",nargs="+",choices=BACKENDS)
     hp.add_argument("--mode",choices=["simulate","enumerate"],default="simulate")
     hp.add_argument("--trials",type=int)
     hp.add_argument("--seed",type=int,default=42)
@@ -79,7 +87,7 @@ def main():
     a = p.parse_args()
     if a.cmd == "audit-db":
         from .acceptance import audit_db
-        print(json.dumps(audit_db(a.db),ensure_ascii=False,indent=2)); return
+        emit(audit_db(a.db)); return
     if a.cmd == "pipeline":
         import signal
         from .pipeline import pipeline,config
@@ -87,27 +95,28 @@ def main():
         old=signal.signal(signal.SIGTERM,terminate)
         try:
             settings=config(a.config) if a.config or not a.resume else None
-            print(json.dumps(pipeline(a.db,a.id,settings,a.root,a.reports,a.resume),indent=2,ensure_ascii=False)); return
+            emit(pipeline(a.db,a.id,settings,a.root,a.reports,a.resume)); return
         finally: signal.signal(signal.SIGTERM,old)
     if a.cmd == "compare-runs":
         from .pipeline import compare_runs
-        print(json.dumps(compare_runs(a.root,a.first,a.second),indent=2,ensure_ascii=False)); return
+        emit(compare_runs(a.root,a.first,a.second)); return
     if a.cmd == "hpc":
         from .hpc import benchmark,TOTAL
         trials = a.trials if a.trials is not None else (TOTAL if a.mode=="enumerate" else 100000)
-        print(json.dumps(benchmark(a.backends,a.mode,trials,a.seed,a.workers,a.repeats,a.timeout,launcher=a.launcher),indent=2)); return
+        backends=a.backends or (["c","cpp","openmp"] if trials>2_000_000 else ["python","c","cpp","openmp"])
+        emit(benchmark(backends,a.mode,trials,a.seed,a.workers,a.repeats,a.timeout,launcher=a.launcher)); return
     if a.cmd == "optimize":
         from .optimization import optimize
-        print(json.dumps(optimize(a.numbers,a.games,a.candidates,a.weights,a.method,a.iterations,a.seed,a.seconds,a.exact_probabilities),indent=2)); return
+        emit(optimize(a.numbers,a.games,a.candidates,a.weights,a.method,a.iterations,a.seed,a.seconds,a.exact_probabilities)); return
     if a.cmd == "scenario":
         from .evaluation import scenario
-        print(json.dumps(scenario(a.cost,a.prize4,a.prize5,a.prize6),indent=2)); return
+        emit(scenario(a.cost,a.prize4,a.prize5,a.prize6)); return
     if a.cmd == "simulate":
-        print(json.dumps(simulate(a.trials,a.workers,a.seed),indent=2)); return
+        emit(simulate(a.trials,a.workers,a.seed)); return
     if a.cmd == "serve":
         from .web import serve
         serve(a.db,a.port,a.reports); return
-    with closing(connect(a.db)) as db:
+    with closing(connect(a.db) if a.cmd in ('sync','bulk') else read_only(a.db)) as db:
         if a.cmd == "sync":
             if a.limit is not None and a.limit < 1: p.error("--limit deve ser positivo")
             out = sync(db,a.delay,a.limit)
@@ -123,7 +132,7 @@ def main():
                 out = describe(history); out["uniformity"] = audit(history,a.audit_reps,a.seed); out["last_contest"] = rows[-1][0]
             elif a.cmd == "generate":
                 portfolio = generate(history,a.games,a.strategy,random.Random(a.seed))
-                out = {"strategy":a.strategy,"seed":a.seed,"last_contest":rows[-1][0],"games":portfolio,"coverage":coverage(portfolio),"jackpot_probability":len(portfolio)/TOTAL}
+                out = {"strategy":a.strategy,"seed":a.seed,"last_contest":rows[-1][0],"games":portfolio,"coverage":coverage(portfolio),"jackpot_probability":len(portfolio)/TOTAL,"note":"Carteiras experimentais; nenhuma vantagem preditiva demonstrada."}
             elif a.cmd == "infer":
                 from .inference import infer
                 out = infer(history,a.reps,a.seed)
@@ -139,7 +148,11 @@ def main():
                 out = anomaly(rows,a.start,a.end,a.train_window,a.seed)
             else:
                 out = backtest(rows,a.start,a.games,a.seed)
-    print(json.dumps(out,ensure_ascii=False,indent=2))
+    emit(out)
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError,RuntimeError,OSError,sqlite3.Error,KeyError,TypeError,subprocess.SubprocessError) as exc:
+        print(f"Erro: {exc}",file=sys.stderr)
+        raise SystemExit(1) from None

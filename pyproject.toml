@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "megasena-analytics"
+dynamic = ["version"]
+description = "Laboratório científico de estatística, probabilidade e HPC"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "GPL-3.0-only"}
+authors = [{name = "Lucas Kriesel Sperotto"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Lucas-Sperotto/megasena-analytics"
+
+[tool.setuptools.dynamic]
+version = {attr = "megasena.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["megasena*"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]

@@ -94,7 +94,7 @@ def code_identity():
     except (OSError,subprocess.CalledProcessError): commit=None
     from importlib.metadata import version,PackageNotFoundError
     packages={}
-    for name in ("numpy","scipy","scikit-learn","xgboost","torch","openpyxl"):
+    for name in ("numpy","scipy","scikit-learn","xgboost","torch","openpyxl","defusedxml","pyarrow","joblib","threadpoolctl"):
         try: packages[name]=version(name)
         except PackageNotFoundError: pass
     return {"version":__version__,"git":commit,"source_sha256":hashlib.sha256(canonical(payload).encode()).hexdigest(),

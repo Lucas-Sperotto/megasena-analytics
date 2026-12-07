@@ -185,7 +185,7 @@ def report_view(d):
             result+=panel(k+" — subconjuntos",table(["Tamanho","Distintos","Universo","Redundância"],[(j,r.get("unique"),r.get("universe_subsets"),r.get("redundancy")) for j,r in v.get("coverage",{}).items()]))
             if v.get("exact_at_least_hits"): result+=panel(k+" — eventos exatos",table(["Acertos ≥","Resultados","Probabilidade"],[(j,r.get("outcomes"),r.get("probability")) for j,r in v["exact_at_least_hits"].items()]))
     elif kind=="HPC":
-        result+=panel("Desempenho",table(["Backend","Mediana (s)","Wall (s)","Índices/s","Speedup","Eficiência CPU"],[(k,v.get("median_seconds"),v.get("median_wall_seconds"),v.get("trials_per_second"),v.get("speedup_vs_baseline"),v.get("cpu_efficiency")) for k,v in d["results"].items()]))
+        result+=panel("Desempenho",table(["Backend","Mediana (s)","Wall (s)","Índices/s","Speedup entre backends","Speedup paralelo","Eficiência CPU"],[(k,v.get("median_seconds"),v.get("median_wall_seconds"),v.get("trials_per_second"),v.get("speedup_vs_baseline"),v.get("parallel_speedup"),v.get("cpu_efficiency") if "parallel_speedup" in v else None) for k,v in d["results"].items()]))
     elif kind=="Aprendizado de máquina":
         result+=panel("Erros probabilísticos",table(["Modelo","Brier","Log loss","Δ Brier"],[(k,v.get("metrics",{}).get("brier",{}).get("mean"),v.get("metrics",{}).get("log_loss",{}).get("mean"),v.get("metrics",{}).get("brier",{}).get("delta_vs_uniform")) for k,v in d["models"].items()]))
         for k,v in d["models"].items():
