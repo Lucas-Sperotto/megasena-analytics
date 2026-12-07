@@ -21,7 +21,17 @@ def main():
     u = sub.add_parser("bulk"); u.add_argument("--file"); u.add_argument("--directory",default="data/sources")
     e = sub.add_parser("export"); e.add_argument("path")
     i = sub.add_parser("infer"); i.add_argument("--reps",type=int,default=999); i.add_argument("--seed",type=int,default=42)
+    ev = sub.add_parser("evaluate"); ev.add_argument("--start",type=int,required=True); ev.add_argument("--end",type=int,required=True)
+    ev.add_argument("--games",type=int,default=10); ev.add_argument("--seeds",type=int,nargs="+",default=[42,43,44])
+    ev.add_argument("--bootstrap-reps",type=int,default=399); ev.add_argument("--block",type=int,default=10)
+    ev.add_argument("--bootstrap-seed",type=int,default=2026); ev.add_argument("--finance")
+    ev.add_argument("--strategies",nargs="+",choices=STRATEGIES,default=list(STRATEGIES))
+    sc = sub.add_parser("scenario")
+    for field in ("cost","prize4","prize5","prize6"): sc.add_argument("--"+field,required=True)
     a = p.parse_args()
+    if a.cmd == "scenario":
+        from .evaluation import scenario
+        print(json.dumps(scenario(a.cost,a.prize4,a.prize5,a.prize6),indent=2)); return
     if a.cmd == "simulate":
         print(json.dumps(simulate(a.trials,a.workers,a.seed),indent=2)); return
     if a.cmd == "serve":
@@ -47,6 +57,10 @@ def main():
             elif a.cmd == "infer":
                 from .inference import infer
                 out = infer(history,a.reps,a.seed)
+            elif a.cmd == "evaluate":
+                from .evaluation import evaluate,read_finance
+                out = evaluate(rows,a.start,a.end,a.games,a.seeds,a.bootstrap_reps,a.block,a.bootstrap_seed,
+                               a.strategies,read_finance(a.finance) if a.finance else None)
             else:
                 out = backtest(rows,a.start,a.games,a.seed)
     print(json.dumps(out,ensure_ascii=False,indent=2))

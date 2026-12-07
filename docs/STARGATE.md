@@ -46,3 +46,6 @@ Pare painel e coleta antes da atualização; preserve o banco usando sqlite3 bac
     python3 -m megasena export reports/draws.csv
 
 Se o download consolidado falhar, use arquivo oficial local (bulk --file) ou a coleta incremental v0.1. O banco existente é preservado. Parquet é opcional e pode exigir mais memória; prefira CSV no master. Não execute coletores concorrentes.
+
+## Atualização v0.3
+Interrompa processos anteriores, git pull --ff-only e execute testes. Sem migração adicional do banco. START=101 END=200 sbatch hpc/evaluate.slurm (ajuste intervalo). Resultados em reports/. Consulte docs/EVALUATION.md para dados financeiros opcionais. Sem alterações de rede ou serviços.
