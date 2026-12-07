@@ -58,6 +58,10 @@ def config(path=None):
         if not isinstance(custom,dict) or set(custom)-set(DEFAULT):
             raise ValueError("Configuração contém campos desconhecidos")
         obj.update(custom)
+    return validate_config(obj)
+
+def validate_config(obj):
+    if not isinstance(obj,dict) or set(obj)!=set(DEFAULT): raise ValueError("Configuração inválida")
     stages=obj["stages"]
     if not isinstance(stages,list) or not stages or any(s not in STAGES for s in stages) or len(set(stages))!=len(stages):
         raise ValueError("Etapas inválidas ou duplicadas")
@@ -181,12 +185,13 @@ def pipeline(db,run_id,settings=None,root="data/experiments",reports="reports",r
             m=read_manifest(manifest_path)
             if settings is not None and settings!=m["config"]: raise ValueError("Configuração mudou; use novo ID")
             if identity!=m["code"]: raise ValueError("Código/ambiente mudou; use novo ID")
-            c=m["config"]; snap=directory/"snapshot.sqlite"
+            c=validate_config(m["config"]); snap=directory/"snapshot.sqlite"
+            if m["run_id"]!=run_id or set(m["stages"])!=set(c["stages"]): raise ValueError("Manifesto inconsistente")
             if digest(snap)!=m["snapshot_sha256"]: raise ValueError("Snapshot alterado")
             rows=snapshot_rows(snap)
             if dataset_digest(rows)!=m["dataset_sha256"]: raise ValueError("Histórico alterado")
         else:
-            c=settings if settings is not None else config()
+            c=validate_config(settings) if settings is not None else config()
             directory.mkdir(parents=False,exist_ok=False)
             snap=directory/"snapshot.sqlite"; rows=snapshot(db,snap)
             commands(c,len(rows))
@@ -195,7 +200,7 @@ def pipeline(db,run_id,settings=None,root="data/experiments",reports="reports",r
                "state":"running","stages":{s:{"state":"pending","attempts":0} for s in c["stages"]}}
             write_json(manifest_path,m)
         plan=commands(c,len(rows)); reports.mkdir(parents=True,exist_ok=True)
-        m["state"]="running"; write_json(manifest_path,m)
+        m["state"]="running"; m.pop("finished",None); write_json(manifest_path,m)
         for stage in c["stages"]:
             record=m["stages"][stage]
             output=directory/(stage+".json"); public=reports/(run_id+"-"+stage+".json")
@@ -205,7 +210,8 @@ def pipeline(db,run_id,settings=None,root="data/experiments",reports="reports",r
                 else:
                     atomic_write(public,output.read_bytes()); continue
             record.update(state="running",started=now(),attempts=record["attempts"]+1,args=plan[stage])
-            record.pop("error",None); write_json(manifest_path,m)
+            record.pop("error",None); record.pop("sha256",None); record.pop("seconds",None)
+            public.unlink(missing_ok=True); write_json(manifest_path,m)
             started=time.monotonic()
             try:
                 run_stage(plan[stage],snap,output,directory/(stage+".log"),c["timeout_seconds"],c["workers"])

@@ -10,7 +10,7 @@ import unicodedata
 from datetime import date, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
-from .data import normalize, store, load
+from .data import normalize, store, load, strict_integer
 
 BULK_URL = "https://servicebus2.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
 MAX_BYTES = 25 * 1024 * 1024
@@ -37,7 +37,7 @@ def integer(v):
         raise ValueError("Valor inteiro ausente ou inválido")
     if isinstance(v,float) and (not math.isfinite(v) or not v.is_integer()):
         raise ValueError("Valor não inteiro")
-    return int(v)
+    return int(v) if isinstance(v,float) else strict_integer(v)
 
 def parse_rows(rows):
     positions = None
@@ -61,7 +61,7 @@ def parse_rows(rows):
         if n in result:
             raise ValueError(f"Concurso duplicado no arquivo: {n}")
         result[n] = obj
-    if not result or sorted(result)!=list(range(1,max(result)+1)):
+    if not result or any(n!=i for i,n in enumerate(sorted(result),1)):
         raise ValueError("Planilha sem histórico contínuo desde concurso 1 ou cabeçalhos incompatíveis")
     normalized = [normalize(result[i]) for i in sorted(result)]
     if any(a[1]>b[1] for a,b in zip(normalized,normalized[1:])):
@@ -88,6 +88,7 @@ def import_workbook(db,path):
         wb.close()
     # Single transaction: a conflicting historical record rolls back all rows.
     with db:
+        db.execute("BEGIN IMMEDIATE")
         for obj in objs:
             store(db,obj,source="xlsx:"+digest,transaction=False)
     return {"imported":len(objs),"last_contest":objs[-1]["numero"],"file_sha256":digest}

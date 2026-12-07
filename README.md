@@ -20,7 +20,7 @@ A primeira sincronização percorre todos os concursos individualmente, respeita
 
 ## Status
 
-v0.8.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Inclui também otimização combinatória, backends HPC e avaliação de modelos de aprendizado de máquina. Inclui dashboard científico local. Inclui orquestração de experimentos e snapshots. Próximas versões: auditoria integrada e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
+v0.9.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Inclui também otimização combinatória, backends HPC e avaliação de modelos de aprendizado de máquina. Inclui dashboard científico local. Inclui orquestração de experimentos e snapshots. Próximas versões: auditoria integrada e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
 
 English: reproducible statistical laboratory for Brazilian Mega-Sena draws. The uniform null model is the baseline; historical patterns are not forecasts. See the methodology for limitations.
 
@@ -90,3 +90,10 @@ Open http://127.0.0.1:8766 (on the server or through an authorized SSH tunnel). 
     python3 -m megasena compare-runs baseline-01 baseline-02
 
 Pipeline local, etapas limitadas, snapshot SQLite, manifesto com parâmetros e hashes, retomada por etapa e relatórios publicados atomicamente. Opcional: scripts de coleta diária, Slurm e systemd de usuário. Veja [Automação](docs/AUTOMATION.md). Não habilita tarefas automaticamente.
+
+## Novidades v0.9 — auditoria e aceite
+
+    bash scripts/acceptance.sh
+    python3 -m megasena audit-db
+
+The acceptance runner uses a temporary synthetic history and records evidence locally; the second command reads the actual database without modification. Optional dependency checks, full native enumeration, real-source verification and Stargate deployment must be documented separately. See [audit and release gates](docs/AUDIT.md). No production deployment is authorized by this milestone.

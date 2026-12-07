@@ -25,8 +25,9 @@ def make_server(path,port=8766,reports="reports"):
                 self.reply(403,"Host inválido","text/plain; charset=utf-8"); return
             if len(self.path)>2048:
                 self.reply(414,"URL longa","text/plain; charset=utf-8"); return
-            u=urlsplit(self.path)
-            try: params={k:v[0] for k,v in parse_qs(u.query,max_num_fields=12).items()}
+            try:
+                u=urlsplit(self.path)
+                params={k:v[0] for k,v in parse_qs(u.query,max_num_fields=12).items()}
             except ValueError:
                 self.reply(400,"Consulta inválida","text/plain; charset=utf-8"); return
             theme=params.get("theme","auto")
@@ -68,7 +69,12 @@ def make_server(path,port=8766,reports="reports"):
                 page("Recurso indisponível",d.note("Falha ao ler recurso local."),503)
         def do_POST(self):
             self.reply(405,"Somente leitura","text/plain; charset=utf-8")
-    return HTTPServer(("127.0.0.1",port),Handler)
+    class LocalServer(HTTPServer):
+        def get_request(self):
+            sock,addr=super().get_request()
+            sock.settimeout(10)
+            return sock,addr
+    return LocalServer(("127.0.0.1",port),Handler)
 
 def serve(path,port,reports="reports"):
     with make_server(path,port,reports) as server:

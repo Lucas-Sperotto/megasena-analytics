@@ -65,3 +65,6 @@ Após integrar a versão, execute git pull --ff-only, testes e python3 -m megase
 
 ## Atualização v0.8
 Execute testes antes de usar o pipeline. A coleta diária é opcional, não habilitada automaticamente. Use scripts/daily.sh com flock, após confirmar histórico completo e configuração. Para automação, prefira uma conta sem privilégios e um nó de computação para experimentos pesados. Consulte docs/AUTOMATION.md; nenhum serviço existente é modificado.
+
+## v0.9 — aceite antes de implantação
+Execute bash scripts/acceptance.sh e python3 -m megasena audit-db. Confira docs/AUDIT.md e registre os resultados de dependências opcionais, API real, MPI multinó, CUDA (se disponível), Slurm e systemd. Não habilite serviços até concluir testes pertinentes e backup. A main pode estar atrás desta branch enquanto o CI estiver indisponível.

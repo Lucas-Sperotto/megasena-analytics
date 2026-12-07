@@ -75,7 +75,11 @@ def main():
     pc = sub.add_parser("compare-runs")
     pc.add_argument("first"); pc.add_argument("second")
     pc.add_argument("--root",default="data/experiments")
+    au = sub.add_parser("audit-db")
     a = p.parse_args()
+    if a.cmd == "audit-db":
+        from .acceptance import audit_db
+        print(json.dumps(audit_db(a.db),ensure_ascii=False,indent=2)); return
     if a.cmd == "pipeline":
         import signal
         from .pipeline import pipeline,config

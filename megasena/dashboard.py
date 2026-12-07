@@ -4,6 +4,8 @@ import html
 import io
 import json
 import math
+import os
+import stat
 import re
 import sqlite3
 from collections import Counter
@@ -132,13 +134,16 @@ def matrix_page(rows,mode="count"):
 def report_names(directory):
     root=Path(directory)
     if not root.is_dir(): return []
-    return sorted(p.name for p in root.iterdir() if REPORT_NAME.fullmatch(p.name) and p.is_file() and not p.is_symlink())[:200]
+    return sorted((p.name for p in root.iterdir() if REPORT_NAME.fullmatch(p.name) and p.is_file() and not p.is_symlink()),reverse=True)[:200]
 
 def report_bytes(directory,name):
     if not REPORT_NAME.fullmatch(name): raise FileNotFoundError("Relatório inexistente")
     root=Path(directory).resolve(); path=root/name
     if path.is_symlink() or not path.is_file() or path.resolve().parent!=root: raise FileNotFoundError("Relatório inexistente")
-    with path.open("rb") as f: raw=f.read(MAX_REPORT+1)
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    with os.fdopen(fd,"rb") as f:
+        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode): raise FileNotFoundError("Relatório inexistente")
+        raw=f.read(MAX_REPORT+1)
     if len(raw)>MAX_REPORT: raise ValueError("Relatório excede 24 MiB")
     return raw
 
