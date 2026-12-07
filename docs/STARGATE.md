@@ -1,0 +1,34 @@
+# Implantação isolada no Stargate
+
+Não precisa de root, Docker, banco externo ou GPU. Não altera serviços do Stargate Control nem Cloudflare. Use uma conta não privilegiada, diretório próprio e Python 3.10+.
+
+    cd /srv/projects
+    git clone https://github.com/Lucas-Sperotto/megasena-analytics.git
+    cd megasena-analytics
+    python3 -m unittest discover -s tests -v
+    python3 -m megasena sync --limit 10
+    python3 -m megasena sync
+    python3 -m megasena report > /tmp/megasena-report.json
+    python3 -m megasena serve
+
+Se /srv/projects não for gravável, clone em ~/projects. Use tmux se disponível para manter coleta/painel. A primeira coleta é retomável; não remova o banco para tentar novamente. Verifique se a saída remaining é 0. Use a API apenas com cadência moderada; não contorne bloqueios.
+
+No cliente, abrir túnel SSH autorizado:
+    ssh -N -L 8766:127.0.0.1:8766 usuario@host
+
+Abrir http://127.0.0.1:8766. Não publicar porta ou encaminhar via Cloudflare sem revisão.
+
+## Atualização diária opcional
+Após a coleta completa, configure manualmente em crontab -e (adapte caminho, python e horário):
+    30 3 * * * cd /srv/projects/megasena-analytics && flock -n data/sync.lock python3 -m megasena sync >> data/sync.log 2>&1
+
+Não agende simultaneamente com coleta manual. Backup consistente com a API SQLite backup, não copie apenas o .sqlite em atividade. Para rollback de código, pare o painel e volte ao commit validado. Dados locais ficam fora do Git.
+
+## HPC
+Teste pequeno no master:
+    python3 -m megasena simulate --trials 100000 --workers 2
+
+Para experimentos maiores use nó de computação; se Slurm estiver operacional, a partir da raiz:
+    sbatch hpc/simulate.slurm
+
+A simulação não requer internet. Não utilize todos os núcleos do master. Ajuste recursos e tempo conforme as políticas do cluster. Não há suporte MPI/CUDA nesta versão.

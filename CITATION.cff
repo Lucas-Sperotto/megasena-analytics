@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "Mega-Sena Analytics"
+message: "If you use this software, cite the repository and commit."
+type: software
+authors:
+  - name: "Mega-Sena Analytics contributors"
+repository-code: https://github.com/Lucas-Sperotto/megasena-analytics
+license: GPL-3.0-only
