@@ -32,3 +32,17 @@ Para experimentos maiores use nó de computação; se Slurm estiver operacional,
     sbatch hpc/simulate.slurm
 
 A simulação não requer internet. Não utilize todos os núcleos do master. Ajuste recursos e tempo conforme as políticas do cluster. Não há suporte MPI/CUDA nesta versão.
+
+## Atualização v0.2
+Pare painel e coleta antes da atualização; preserve o banco usando sqlite3 backup.
+    git pull --ff-only
+    python3 -m unittest discover -s tests -v
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements-bulk.txt
+    .venv/bin/python -m megasena bulk
+    python3 -m megasena sync
+    mkdir -p reports
+    python3 -m megasena infer --reps 999 --seed 42 > reports/inference.json
+    python3 -m megasena export reports/draws.csv
+
+Se o download consolidado falhar, use arquivo oficial local (bulk --file) ou a coleta incremental v0.1. O banco existente é preservado. Parquet é opcional e pode exigir mais memória; prefira CSV no master. Não execute coletores concorrentes.

@@ -18,6 +18,9 @@ def main():
     b = sub.add_parser("backtest"); b.add_argument("--start",type=int,default=101); b.add_argument("--games",type=int,default=10); b.add_argument("--seed",type=int,default=42)
     m = sub.add_parser("simulate"); m.add_argument("--trials",type=int,default=100000); m.add_argument("--workers",type=int,default=1); m.add_argument("--seed",type=int,default=42)
     w = sub.add_parser("serve"); w.add_argument("--port",type=int,default=8766)
+    u = sub.add_parser("bulk"); u.add_argument("--file"); u.add_argument("--directory",default="data/sources")
+    e = sub.add_parser("export"); e.add_argument("path")
+    i = sub.add_parser("infer"); i.add_argument("--reps",type=int,default=999); i.add_argument("--seed",type=int,default=42)
     a = p.parse_args()
     if a.cmd == "simulate":
         print(json.dumps(simulate(a.trials,a.workers,a.seed),indent=2)); return
@@ -28,6 +31,12 @@ def main():
         if a.cmd == "sync":
             if a.limit is not None and a.limit < 1: p.error("--limit deve ser positivo")
             out = sync(db,a.delay,a.limit)
+        elif a.cmd == "bulk":
+            from .bulk import download, import_workbook
+            out = import_workbook(db,a.file or download(a.directory))
+        elif a.cmd == "export":
+            from .bulk import export
+            out = export(db,a.path)
         else:
             rows = load(db); history = [r[2] for r in rows]
             if a.cmd == "report":
@@ -35,6 +44,9 @@ def main():
             elif a.cmd == "generate":
                 portfolio = generate(history,a.games,a.strategy,random.Random(a.seed))
                 out = {"strategy":a.strategy,"seed":a.seed,"last_contest":rows[-1][0],"games":portfolio,"coverage":coverage(portfolio),"jackpot_probability":len(portfolio)/TOTAL}
+            elif a.cmd == "infer":
+                from .inference import infer
+                out = infer(history,a.reps,a.seed)
             else:
                 out = backtest(rows,a.start,a.games,a.seed)
     print(json.dumps(out,ensure_ascii=False,indent=2))
