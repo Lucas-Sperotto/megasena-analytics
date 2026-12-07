@@ -1,0 +1,43 @@
+"""Command line entry point."""
+import argparse
+import json
+import os
+import random
+from contextlib import closing
+from pathlib import Path
+from .data import connect, load, sync
+from .analysis import describe, audit, generate, coverage, backtest, simulate, STRATEGIES, TOTAL
+
+def main():
+    p = argparse.ArgumentParser(description="Mega-Sena Analytics: laboratório científico, sem apostas.")
+    p.add_argument("--db",default=os.environ.get("MEGASENA_DB","data/draws.sqlite"))
+    sub = p.add_subparsers(dest="cmd",required=True)
+    s = sub.add_parser("sync"); s.add_argument("--delay",type=float,default=0.5); s.add_argument("--limit",type=int)
+    r = sub.add_parser("report"); r.add_argument("--audit-reps",type=int,default=199); r.add_argument("--seed",type=int,default=42)
+    g = sub.add_parser("generate"); g.add_argument("--games",type=int,default=10); g.add_argument("--strategy",choices=STRATEGIES,default="uniform"); g.add_argument("--seed",type=int,default=42)
+    b = sub.add_parser("backtest"); b.add_argument("--start",type=int,default=101); b.add_argument("--games",type=int,default=10); b.add_argument("--seed",type=int,default=42)
+    m = sub.add_parser("simulate"); m.add_argument("--trials",type=int,default=100000); m.add_argument("--workers",type=int,default=1); m.add_argument("--seed",type=int,default=42)
+    w = sub.add_parser("serve"); w.add_argument("--port",type=int,default=8766)
+    a = p.parse_args()
+    if a.cmd == "simulate":
+        print(json.dumps(simulate(a.trials,a.workers,a.seed),indent=2)); return
+    if a.cmd == "serve":
+        from .web import serve
+        serve(a.db,a.port); return
+    with closing(connect(a.db)) as db:
+        if a.cmd == "sync":
+            if a.limit is not None and a.limit < 1: p.error("--limit deve ser positivo")
+            out = sync(db,a.delay,a.limit)
+        else:
+            rows = load(db); history = [r[2] for r in rows]
+            if a.cmd == "report":
+                out = describe(history); out["uniformity"] = audit(history,a.audit_reps,a.seed); out["last_contest"] = rows[-1][0]
+            elif a.cmd == "generate":
+                portfolio = generate(history,a.games,a.strategy,random.Random(a.seed))
+                out = {"strategy":a.strategy,"seed":a.seed,"last_contest":rows[-1][0],"games":portfolio,"coverage":coverage(portfolio),"jackpot_probability":len(portfolio)/TOTAL}
+            else:
+                out = backtest(rows,a.start,a.games,a.seed)
+    print(json.dumps(out,ensure_ascii=False,indent=2))
+
+if __name__ == "__main__":
+    main()
