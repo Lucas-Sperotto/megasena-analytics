@@ -5,3 +5,6 @@ data/
 reports/
 *.sqlite*
 *.log
+
+/hpc/bin/
+megasena-*.out

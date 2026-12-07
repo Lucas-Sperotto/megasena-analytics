@@ -27,3 +27,6 @@ See [Evaluation protocol](EVALUATION.md): repeated-seed chronological evaluation
 
 ## v0.4
 See [Combinatorial optimization](OPTIMIZATION.md) for finite candidate pools, covering designs, weighted multiobjective optimization, exact enumeration, MILP and exact union probabilities. The model assumes uniform draws and does not infer a predictive edge.
+
+## v0.5
+See [HPC guide](HPC.md). Independent-index deterministic SplitMix-style integer sampling, unbiased bounded reduction and rejection of duplicates; reference Python implements the same algorithm, separate from the v0.1 simulator. Exact lexicographic enumeration checks the hypergeometric histogram. Cross-backend histogram agreement is a reproducibility test, not validation of all RNG statistical properties.

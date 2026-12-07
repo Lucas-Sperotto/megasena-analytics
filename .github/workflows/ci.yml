@@ -18,3 +18,18 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m megasena simulate --trials 1000 --workers 2
       - run: python -m megasena optimize --games 3 --candidates 30 --iterations 5 --method compare
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y build-essential openmpi-bin libopenmpi-dev
+      - run: make -C hpc cpu mpi
+      - run: python -m unittest discover -s tests -p test_hpc.py -v
+        env:
+          OMPI_MCA_rmaps_base_oversubscribe: '1'
+      - run: python -m megasena hpc --backends c cpp openmp mpi --mode enumerate --trials 50063860 --workers 2 --repeats 1 > /tmp/exact.json
+        env:
+          OMPI_MCA_rmaps_base_oversubscribe: '1'

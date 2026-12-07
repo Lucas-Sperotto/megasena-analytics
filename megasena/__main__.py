@@ -39,7 +39,21 @@ def main():
     opt.add_argument("--seed",type=int,default=42)
     opt.add_argument("--seconds",type=int,default=30)
     opt.add_argument("--exact-probabilities",action="store_true")
+    from .hpc import BACKENDS
+    hp = sub.add_parser("hpc")
+    hp.add_argument("--backends",nargs="+",choices=BACKENDS,default=["python","c","cpp","openmp"])
+    hp.add_argument("--mode",choices=["simulate","enumerate"],default="simulate")
+    hp.add_argument("--trials",type=int)
+    hp.add_argument("--seed",type=int,default=42)
+    hp.add_argument("--workers",type=int,default=2)
+    hp.add_argument("--repeats",type=int,default=3)
+    hp.add_argument("--timeout",type=int,default=3600)
+    hp.add_argument("--launcher",choices=["mpirun","srun"],default="mpirun")
     a = p.parse_args()
+    if a.cmd == "hpc":
+        from .hpc import benchmark,TOTAL
+        trials = a.trials if a.trials is not None else (TOTAL if a.mode=="enumerate" else 100000)
+        print(json.dumps(benchmark(a.backends,a.mode,trials,a.seed,a.workers,a.repeats,a.timeout,launcher=a.launcher),indent=2)); return
     if a.cmd == "optimize":
         from .optimization import optimize
         print(json.dumps(optimize(a.numbers,a.games,a.candidates,a.weights,a.method,a.iterations,a.seed,a.seconds,a.exact_probabilities),indent=2)); return

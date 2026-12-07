@@ -20,7 +20,7 @@ A primeira sincronização percorre todos os concursos individualmente, respeita
 
 ## Status
 
-v0.4.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Próximas versões: modelos probabilísticos calibrados, otimização inteira, MPI/OpenMP/CUDA e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
+v0.5.0-dev: coleta incremental, SQLite com payload bruto e hash, análise descritiva, teste global de uniformidade por simulação, probabilidades exatas, geração de combinações experimentais, cobertura, backtesting temporal, Monte Carlo multiprocessado, painel local e testes. Inclui importação XLSX, exportação CSV/Parquet, revisões de payload e inferência com testes globais e correção de multiplicidade. Próximas versões: modelos probabilísticos calibrados, otimização inteira, MPI/OpenMP/CUDA e avaliação prospectiva. Nenhum resultado histórico foi pré-carregado nem nenhuma superioridade demonstrada.
 
 English: reproducible statistical laboratory for Brazilian Mega-Sena draws. The uniform null model is the baseline; historical patterns are not forecasts. See the methodology for limitations.
 
@@ -54,3 +54,16 @@ Optional MILP solver:
     .venv/bin/python -m megasena optimize --games 5 --candidates 60 --method milp --seconds 30
 
 See [combinatorial optimization](docs/OPTIMIZATION.md). The objective counts unique subsets, not prediction accuracy. Exact outcome union can consume memory; limited to 30 games. All portfolios are virtual experiments. No historical database required.
+
+## Novidades v0.5
+
+    make -C hpc cpu
+    python3 -m megasena hpc --backends python c cpp openmp --trials 100000 --workers 2 --repeats 3
+    python3 -m megasena hpc --backends c openmp --mode enumerate --workers 2 --repeats 1
+
+Optional MPI and CUDA:
+    
+    make -C hpc mpi
+    make -C hpc cuda
+
+See [HPC guide](docs/HPC.md). The new native module simulates and enumerates hits of one fixed experimental combination; it does not parallelize the whole historical/optimization pipeline. CUDA hardware validation requires a compatible GPU. No predictive advantage or Stargate benchmark claimed.
