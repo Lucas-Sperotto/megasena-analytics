@@ -101,7 +101,7 @@ def main():
         from .pipeline import compare_runs
         emit(compare_runs(a.root,a.first,a.second)); return
     if a.cmd == "hpc":
-        from .hpc import benchmark,TOTAL
+        from .hpc import benchmark
         trials = a.trials if a.trials is not None else (TOTAL if a.mode=="enumerate" else 100000)
         backends=a.backends or (["c","cpp","openmp"] if trials>2_000_000 else ["python","c","cpp","openmp"])
         emit(benchmark(backends,a.mode,trials,a.seed,a.workers,a.repeats,a.timeout,launcher=a.launcher)); return

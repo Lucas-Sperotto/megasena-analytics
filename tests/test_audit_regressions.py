@@ -109,6 +109,37 @@ class AuditRegressionTests(unittest.TestCase):
             self.assertNotIn("python",b.call_args.args[0])
             self.assertEqual(b.call_args.args[2],50063860)
 
+    def test_generate_all_strategies_cli(self):
+        from math import comb
+        from megasena.analysis import STRATEGIES, coverage
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"draws.sqlite"
+            with closing(connect(path)) as db:
+                for contest in range(1,7):
+                    store(db,dict(payload(contest),
+                                  listaDezenas=list(range(contest,contest+6))))
+            for strategy in STRATEGIES:
+                with self.subTest(strategy=strategy):
+                    cmd=[sys.executable,"-m","megasena","--db",str(path),
+                         "generate","--games","10","--strategy",strategy,"--seed","42"]
+                    result=subprocess.run(cmd,capture_output=True,text=True,timeout=30)
+                    self.assertEqual(result.returncode,0,result.stderr)
+                    obj=json.loads(result.stdout)
+                    self.assertEqual(obj["strategy"],strategy)
+                    self.assertEqual(obj["last_contest"],6)
+                    self.assertEqual(obj["seed"],42)
+                    games=obj["games"]
+                    self.assertEqual(len(games),10)
+                    self.assertEqual(len({tuple(sorted(g)) for g in games}),10)
+                    for game in games:
+                        self.assertEqual(len(set(game)),6)
+                        self.assertTrue(all(1<=n<=60 for n in game))
+                    self.assertEqual(obj["coverage"],json.loads(json.dumps(coverage(games))))
+                    self.assertAlmostEqual(obj["jackpot_probability"],10/comb(60,6))
+                    self.assertIn("provenance",obj)
+                    again=subprocess.run(cmd,capture_output=True,text=True,check=True,timeout=30)
+                    self.assertEqual(json.loads(again.stdout)["games"],games)
+
     def test_host_tunnel(self):
         with tempfile.TemporaryDirectory() as d:
             server=make_server(Path(d)/"absent.sqlite",0,d)
