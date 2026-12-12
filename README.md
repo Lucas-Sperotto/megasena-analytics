@@ -34,6 +34,8 @@ MPI e CUDA são opcionais. Experimentos pesados devem usar nós alocados. Veja [
 
 ## Resultados experimentais
 
+O dashboard em /campaigns navega os resultados históricos versionados, gráficos, calibração, tabelas e carteira registrada. Veja também o [protocolo de pesquisa sobre previsibilidade](docs/PREDICTABILITY.md).
+
 - [Campanha de 11–12/12/2026: relatório integrado, gráficos, tabelas, validação e carteira experimental](docs/experiments/2026-12-11-12/README.md).
 - [Protocolo e rastreabilidade](docs/experiments/2026-12-11-12/REPRODUCIBILITY.md).
 
