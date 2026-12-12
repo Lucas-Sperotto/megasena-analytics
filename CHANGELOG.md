@@ -16,3 +16,8 @@
 ## 0.2 — XLSX, revisões e inferência estatística
 ## 0.1 — aquisição, estatística e simulação
 Os marcos anteriores são histórico de desenvolvimento, não releases estáveis publicadas.
+
+## Correções pós-auditoria — 12/12/2026
+
+- Corrige manual de instalação e documentação de CPU/CUDA, restringe ignore de data à raiz e ambientes virtuais locais; atualização de PyTorch sujeita a validação manual.
+- Registra fundamentos científicos v2 e requisitos verificáveis, sem alterar resultados históricos ou ativar serviços.

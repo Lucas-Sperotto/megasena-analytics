@@ -13,6 +13,7 @@
 
 - [Parecer técnico e científico consolidado](review/PARECER.md)
 - [Conferência bibliográfica e fila de PDFs](review/BIBLIOGRAFIA.md)
+- [Fundamentos e requisitos científicos v2](review/FUNDAMENTOS-V2.md)
 - [Triagem dos 43 achados](review/ENCAMINHAMENTO.csv)
 - [Manifesto de originais](SHA256SUMS.txt)
 - [Reprodução da conferência de escores](review/recheck_campaign.py)
