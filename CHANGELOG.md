@@ -1,5 +1,6 @@
 # Histórico de versões
 ## 1.0.0rc1 — candidata
+- Seleção explícita de dispositivo no comando ML (`--device cpu|cuda|auto`), PyTorch e treino XGBoost, metadados de dispositivo e teste físico opt-in. CPU permanece padrão. CUDA explícito não permite fallback silencioso de treinamento; predição XGBoost com dados no host pode envolver transferências.
 - Correção da rodada física Stargate de 11/12/2026: remoção do sombreamento de TOTAL no CLI, regressão das seis estratégias generate; instalação com ambiente separado e sondagem isolada de imports científicos (SIGILL). Não habilita CUDA no PyTorch nem altera serviços.
 - Operação local, instalação, saúde, backup/restauração, manuais e unidades systemd.
 - Revisão da auditoria de 07/12/2026: cabeçalhos XLSX, sementes de Monte Carlo, escalabilidade HPC, proveniência, CLI somente leitura, classes raras, Host local, dependências, testes e documentação.
