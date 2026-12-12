@@ -11,7 +11,7 @@ Não precisa de root, Docker, banco externo ou GPU. Não altera serviços do Sta
     python3 -m megasena report > /tmp/megasena-report.json
     python3 -m megasena serve
 
-Se /srv/projects não for gravável, clone em ~/projects. Use tmux se disponível para manter coleta/painel. A primeira coleta é retomável; não remova o banco para tentar novamente. Verifique se a saída remaining é 0. Use a API apenas com cadência moderada; não contorne bloqueios.
+Se /srv/projects não for gravável, clone em ~/projects. Para análises prolongadas, use nohup e scripts/run-report.sh (ver ADMIN.md); não é necessário tmux. A primeira coleta é retomável; não remova o banco para tentar novamente. Verifique se a saída remaining é 0. Use a API apenas com cadência moderada; não contorne bloqueios.
 
 No cliente, abrir túnel SSH autorizado:
     ssh -N -L 8766:127.0.0.1:8766 usuario@host
@@ -20,7 +20,7 @@ Abrir http://127.0.0.1:8766. Não publicar porta ou encaminhar via Cloudflare se
 
 ## Atualização diária opcional
 Após a coleta completa, configure manualmente em crontab -e (adapte caminho, python e horário):
-    30 3 * * * cd /srv/projects/megasena-analytics && flock -n data/sync.lock python3 -m megasena sync >> data/sync.log 2>&1
+    30 3 * * * cd /srv/projects/megasena-analytics && data/venv-core/bin/python -m megasena sync >> data/sync.log 2>&1
 
 Não agende simultaneamente com coleta manual. Backup consistente com a API SQLite backup, não copie apenas o .sqlite em atividade. Para rollback de código, pare o painel e volte ao commit validado. Dados locais ficam fora do Git.
 
@@ -72,3 +72,7 @@ Execute bash scripts/acceptance.sh e python3 -m megasena audit-db. Confira docs/
 ## v1.0.0rc1
 
 Use a separate checkout or stop existing Mega-Sena processes before updating. Follow docs/ADMIN.md: preflight, local installation/test evidence, official source ingestion, read-only audit, backup and recovery drill, pipeline and private dashboard. Prepare user units only after manual smoke tests. No changes to the existing Stargate Control stack.
+
+## Compatibilidade de CPU e execução prolongada
+
+No Xeon 5160, o ambiente científico apresentou SIGILL durante import de NumPy. A ausência de SSE4.1/SSE4.2/AVX é compatível com um requisito de instruções de wheels modernos, mas a instrução exata não foi isolada. Preserve data/venv-core, sem instalar NumPy nesse ambiente; use MyHoneyBee para as dependências científicas. O CLI serializa sync e bulk por caminho canônico da base (sidecar .collect.lock); não remova o lock enquanto houver coletores. A rotina daily mantém também seu lock de agenda. Não misture versões antigas do coletor com as novas. Não altere pacotes de sistema ou reinicie o master para executar testes.

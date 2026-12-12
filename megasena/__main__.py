@@ -3,11 +3,11 @@ import argparse
 import json
 import os
 import random
-from contextlib import closing
+from contextlib import closing, nullcontext
 import sqlite3
 import sys
 import subprocess
-from .data import connect, read_only, load, sync
+from .data import connect, read_only, load, sync, writer_lock
 from .analysis import describe, audit, generate, coverage, backtest, simulate, STRATEGIES, TOTAL
 
 def emit(result):
@@ -117,7 +117,10 @@ def main():
     if a.cmd == "serve":
         from .web import serve
         serve(a.db,a.port,a.reports); return
-    with closing(connect(a.db) if a.cmd in ('sync','bulk') else read_only(a.db)) as db:
+    writing=a.cmd in ("sync","bulk")
+    # Acquire before opening the writable database or accessing the API.
+    with (writer_lock(a.db) if writing else nullcontext()), closing(
+            connect(a.db) if writing else read_only(a.db)) as db:
         if a.cmd == "sync":
             if a.limit is not None and a.limit < 1: p.error("--limit deve ser positivo")
             out = sync(db,a.delay,a.limit)

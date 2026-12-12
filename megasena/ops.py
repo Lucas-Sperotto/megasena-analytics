@@ -72,7 +72,10 @@ def backup(db,directory):
             write_json(dest/"manifest.json",manifest)
         return manifest
     except BaseException:
-        # A partial bundle is not valid unless manifest exists and hashes verify.
+        # Only this newly reserved destination is touched. Keep an incomplete
+        # database for forensic inspection, but never leave a valid manifest
+        # after a failed backup. A retry must use a new destination.
+        (dest/"manifest.json").unlink(missing_ok=True)
         raise
 
 def verify_backup(directory):
