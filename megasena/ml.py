@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import os
 from statistics import mean
 from .evaluation import block_interval, dataset_digest
 
@@ -69,7 +70,7 @@ def score(p,y):
     logloss=-mean(z*math.log(max(EPS,min(1-EPS,x)))+(1-z)*math.log1p(-max(EPS,min(1-EPS,x))) for x,z in zip(p,y))
     return {"brier":brier,"log_loss":logloss}
 
-def classical_fit(name,x,y,seed):
+def classical_fit(name,x,y,seed,device="cpu"):
     try:
         import numpy as np
         from sklearn.ensemble import RandomForestClassifier
@@ -88,11 +89,16 @@ def classical_fit(name,x,y,seed):
     elif name=="xgboost":
         try: from xgboost import XGBClassifier
         except ImportError as exc: raise RuntimeError("Instale requirements-xgboost.txt") from exc
-        model=XGBClassifier(n_estimators=60,max_depth=3,learning_rate=.05,n_jobs=1,random_state=seed,verbosity=0)
+        model=XGBClassifier(n_estimators=60,max_depth=3,learning_rate=.05,n_jobs=1,random_state=seed,verbosity=0,
+                            tree_method="hist",device=device)
     else: raise ValueError("Modelo inválido")
     x=np.asarray(x,dtype=float).reshape(-1,len(x[0][0]))
     y=np.asarray(y,dtype=int).reshape(-1)
     model.fit(x,y)
+    if name=="xgboost" and device=="cuda":
+        actual=json.loads(model.get_booster().save_config())["learner"]["generic_param"]["device"]
+        if not actual.startswith("cuda"):
+            raise RuntimeError(f"XGBoost não treinou em CUDA: {actual}")
     return model
 
 def classical_predict(model,x):
@@ -121,8 +127,25 @@ def calibration(probabilities,targets):
                     "observed_frequency":v["sum_y"]/n if n else None})
     return out
 
+def resolve_device(device):
+    """Resolve the requested accelerator; explicit CUDA never falls back silently."""
+    if device not in ("cpu","cuda","auto"):
+        raise ValueError("Dispositivo inválido")
+    if device=="cpu":
+        return "cpu"
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG",":4096:8")
+    try:
+        import torch
+    except ImportError as exc:
+        if device=="auto": return "cpu"
+        raise RuntimeError("CUDA requer PyTorch com suporte à GPU") from exc
+    if torch.cuda.is_available():
+        return "cuda"
+    if device=="auto": return "cpu"
+    raise RuntimeError("CUDA solicitado, mas GPU indisponível")
+
 def evaluate_ml(rows,start,end,models=("uniform","bayes","logistic"),lookback=20,
-                refit=50,train_window=500,seed=42,epochs=5,reps=399,block=10):
+                refit=50,train_window=500,seed=42,epochs=5,reps=399,block=10,device="cpu"):
     if [r[0] for r in rows]!=list(range(1,len(rows)+1)):
         raise ValueError("Histórico contínuo necessário")
     if not 2<=lookback<=100 or not lookback+21<=start<end<=len(rows):
@@ -134,6 +157,15 @@ def evaluate_ml(rows,start,end,models=("uniform","bayes","logistic"),lookback=20
     history=[r[2] for r in rows[:end]]
     required=set(models)
     if "ensemble" in required: required.update(ENSEMBLE)
+    selected=resolve_device(device)
+    training_devices={name:(selected if name in DEEP or name=="xgboost" else "cpu")
+                      for name in required if name in CLASSICAL or name in DEEP}
+    accelerator=None
+    if selected=="cuda":
+        import torch
+        accelerator={"name":torch.cuda.get_device_name(0),
+                     "compute_capability":list(torch.cuda.get_device_capability(0)),
+                     "torch_cuda":torch.version.cuda}
     x,s,y=features(history,lookback,include_sequences=bool(required.intersection(DEEP)))
     fitted={}; pred={m:[] for m in models}; traces=[]; train_end=None
     for t in range(start-1,end):
@@ -142,10 +174,13 @@ def evaluate_ml(rows,start,end,models=("uniform","bayes","logistic"),lookback=20
             if t-first<20: raise ValueError("Treinamento insuficiente")
             for name in sorted(required):
                 if name in CLASSICAL:
-                    fitted[name]=classical_fit(name,x[first:t],y[first:t],seed)
+                    if name=="xgboost":
+                        fitted[name]=classical_fit(name,x[first:t],y[first:t],seed,device=training_devices[name])
+                    else:
+                        fitted[name]=classical_fit(name,x[first:t],y[first:t],seed)
                 elif name in DEEP:
                     from .ml_deep import fit
-                    fitted[name]=fit(name,s[first:t],y[first:t],seed,epochs)
+                    fitted[name]=fit(name,s[first:t],y[first:t],seed,epochs,device=training_devices[name])
             train_end=t
             traces.append({"first_target_contest":first+1,"last_target_contest":t,
                            "first_forecast_contest":t+1})
@@ -172,10 +207,14 @@ def evaluate_ml(rows,start,end,models=("uniform","bayes","logistic"),lookback=20
     return {"version":"0.6","dataset_sha256":dataset_digest(rows[:end]),"start":start,"end":end,
             "lookback":lookback,"refit":refit,"train_window":train_window,"seed":seed,"epochs":epochs,
             "bootstrap_reps":reps,"block":block,"training_trace":traces,"models":out,
+            "device_requested":device,"device_resolved":selected,"training_devices":training_devices,
+            "accelerator":accelerator,
             "notes":["Marginal probabilities only, not joint probabilities or winning combinations.",
                      "Scores average 60 binary events per contest; uncertainty uses contest blocks.",
                      "Intervals exploratory, not multiplicity-adjusted. Sum-to-six normalization is not a guarantee of calibration.",
                      "Bayes uses Beta(1,9) marginal prior and all prior draws; learned models use rolling window.",
+                     "XGBoost training uses the recorded device; prediction with host arrays may incur transfers or fallback.",
+                     "CPU and CUDA results need not be bit-identical.",
                      "No model selection on evaluation window or predictive edge claimed."]}
 
 def anomaly(rows,start,end,train_window=500,seed=42):

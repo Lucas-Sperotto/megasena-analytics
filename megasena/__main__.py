@@ -67,6 +67,7 @@ def main():
     ml.add_argument("--train-window",type=int,default=500)
     ml.add_argument("--seed",type=int,default=42)
     ml.add_argument("--epochs",type=int,default=5)
+    ml.add_argument("--device",choices=("cpu","cuda","auto"),default="cpu")
     ml.add_argument("--bootstrap-reps",type=int,default=399)
     ml.add_argument("--block",type=int,default=10)
     an = sub.add_parser("anomaly")
@@ -142,7 +143,7 @@ def main():
                                a.strategies,read_finance(a.finance) if a.finance else None)
             elif a.cmd == "ml":
                 from .ml import evaluate_ml
-                out = evaluate_ml(rows,a.start,a.end,a.models,a.lookback,a.refit,a.train_window,a.seed,a.epochs,a.bootstrap_reps,a.block)
+                out = evaluate_ml(rows,a.start,a.end,a.models,a.lookback,a.refit,a.train_window,a.seed,a.epochs,a.bootstrap_reps,a.block,device=a.device)
             elif a.cmd == "anomaly":
                 from .ml import anomaly
                 out = anomaly(rows,a.start,a.end,a.train_window,a.seed)

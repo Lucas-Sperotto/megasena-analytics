@@ -1,5 +1,6 @@
 import importlib.util
 import math
+import os
 import random
 import unittest
 from unittest.mock import patch
@@ -58,6 +59,31 @@ class MLTests(unittest.TestCase):
         a=evaluate_ml(ROWS,30,31,("uniform","lstm","gru","transformer"),lookback=5,epochs=1,reps=9,block=2)
         for m in ("lstm","gru","transformer"):
             self.assertAlmostEqual(sum(a["models"][m]["forecasts"][0]["probabilities"]),6)
+    def test_device_metadata(self):
+        a=evaluate_ml(ROWS,30,31,("uniform","bayes"),lookback=5,reps=9,block=2,device="cpu")
+        self.assertEqual(a["device_requested"],"cpu")
+        self.assertEqual(a["device_resolved"],"cpu")
+        self.assertEqual(a["training_devices"],{})
+        self.assertIsNone(a["accelerator"])
+        with self.assertRaises(ValueError):
+            evaluate_ml(ROWS,30,31,("uniform",),lookback=5,reps=9,block=2,device="invalid")
+
+    @unittest.skipUnless(os.environ.get("MEGASENA_TEST_CUDA")=="1","requires explicit GPU test")
+    def test_ml_cuda(self):
+        import torch
+        from megasena.ml_deep import fit
+        self.assertTrue(torch.cuda.is_available())
+        for name in ("lstm","gru","transformer"):
+            model=fit(name,[[[0.]*60]*5]*2,[[0.]*60]*2,42,1,device="cuda")
+            self.assertEqual(next(model.parameters()).device.type,"cuda")
+        a=evaluate_ml(ROWS,30,31,("uniform","bayes","xgboost","lstm","gru","transformer"),
+                      lookback=5,epochs=1,reps=9,block=2,device="cuda")
+        self.assertEqual(a["device_resolved"],"cuda")
+        self.assertIsNotNone(a["accelerator"])
+        for name in ("xgboost","lstm","gru","transformer"):
+            self.assertEqual(a["training_devices"][name],"cuda")
+            self.assertAlmostEqual(sum(a["models"][name]["forecasts"][0]["probabilities"]),6)
+
     def test_validation(self):
         with self.assertRaises(ValueError): evaluate_ml(ROWS,30,31,("bayes",),lookback=5,block=2)
         with self.assertRaises(ValueError): evaluate_ml(ROWS,20,31,lookback=5,block=2)
