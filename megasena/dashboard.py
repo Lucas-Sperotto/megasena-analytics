@@ -19,7 +19,7 @@ from .analysis import describe
 MAX_REPORT=24*1024*1024
 REPORT_NAME=re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,119}\.json\Z")
 NAV=(("/","Visão geral"),("/history","Histórico"),("/statistics","Estatística"),
-     ("/matrix","Associações"),("/reports","Experimentos"))
+     ("/matrix","Associações"),("/reports","Experimentos"),("/campaigns","Campanhas"))
 STYLE="""
 :root{color-scheme:light dark;--bg:#f3f7f7;--panel:#fff;--text:#132b32;--muted:#52656b;--line:#d7e1e3;--accent:#08775f}
 @media(prefers-color-scheme:dark){:root{--bg:#101a20;--panel:#17252d;--text:#e6f1f1;--muted:#a0b6bd;--line:#354951;--accent:#6de1bb}}

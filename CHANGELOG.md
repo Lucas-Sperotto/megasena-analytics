@@ -1,5 +1,6 @@
 # Histórico de versões
 ## 1.0.0rc1 — candidata
+- Dashboard de campanhas científicas versionadas: navegação por seções, ranking ML, calibração, gráficos SVG e exportação CSV/manifesto, mantendo base histórica separada do banco atual. Protocolo de pesquisa preditiva prospectiva e auditoria de integração.
 - Campanha experimental 11–12/12/2026: relatório consolidado, CSV, SVG, carteira retrospectiva, protocolos e manifesto/verificador dos três ZIPs (102 hashes); sem release estável ou alegação de vantagem preditiva.
 - Seleção explícita de dispositivo no comando ML (`--device cpu|cuda|auto`), PyTorch e treino XGBoost, metadados de dispositivo e teste físico opt-in. CPU permanece padrão. CUDA explícito não permite fallback silencioso de treinamento; predição XGBoost com dados no host pode envolver transferências.
 - Correção da rodada física Stargate de 11/12/2026: remoção do sombreamento de TOTAL no CLI, regressão das seis estratégias generate; instalação com ambiente separado e sondagem isolada de imports científicos (SIGILL). Não habilita CUDA no PyTorch nem altera serviços.
