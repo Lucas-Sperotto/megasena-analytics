@@ -1,0 +1,16 @@
+universe,method,objective
+60,uniform,756
+60,greedy,760
+60,genetic,760
+60,anneal,760
+60,milp,760
+12,uniform,514
+12,greedy,598
+12,genetic,619
+12,anneal,598
+12,milp,626
+8,uniform,156
+8,greedy,184
+8,genetic,184
+8,anneal,184
+8,exact,184

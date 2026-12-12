@@ -1,0 +1,29 @@
+{
+  "dataset_sha256": "d963a69dad2c264ba30625b3aa042bb5522d06dfe1e71b8ad3f55dc0a225163a",
+  "sqlite_sha256": "46a8307b96fe7d8242777a5a378bde4ccca2f8496a5629c10bbdbae2d5b2876f",
+  "contests": 3097,
+  "first_date": "1996-03-11",
+  "last_date": "2026-12-10",
+  "archives": [
+    {
+      "filename": "rodada-completa-20261211T125746Z.zip",
+      "sha256": "630e49d29b7525211c8c9f7511c12fee1128bbe6f4187c4500d93a293c44b38d",
+      "internal_checksums": 48,
+      "commit": "7969db0ddb294caeabbf4b8edbb220b1a9e1d33e"
+    },
+    {
+      "filename": "validacao-pr14-20261211T170846Z.zip",
+      "sha256": "318e3638efe25b75ab74a3396d91b0ae53af76f7e21a04c91f975645aa998cd5",
+      "internal_checksums": 19,
+      "commit": "d618fa8f3b9bfa55a45e697fc69bf0fb77ab3826"
+    },
+    {
+      "filename": "rodada-avancada-20261212T123308Z.zip",
+      "sha256": "712577866f0fd376d14f73d6fdb79bf908ac3b9e636ac578c0a67d6cc19e8fc7",
+      "internal_checksums": 35,
+      "commit": "7027e81ef3b01b1f6819238602efc47ff4750327"
+    }
+  ],
+  "total_internal_checksums": 102,
+  "verification": "All three ZIP CRC checks and all listed SHA-256 verified against uploaded originals. Raw ZIPs not embedded by connector; import explicitly after review."
+}
