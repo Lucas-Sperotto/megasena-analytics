@@ -8,3 +8,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: torch
+        # CPU/CUDA wheels and legacy CPU compatibility require manual validation.

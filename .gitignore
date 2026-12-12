@@ -1,7 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
-data/
+/data/
 reports/
 *.sqlite*
 *.log
@@ -12,3 +12,5 @@ megasena-*.out
 .venv/
 /backups/
 /var/
+
+/.venv-*/

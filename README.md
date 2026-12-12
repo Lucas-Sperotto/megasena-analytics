@@ -43,6 +43,10 @@ O dashboard em /campaigns navega os resultados históricos versionados, gráfico
 
 3.097 concursos; dez modelos comparados sem vantagem preditiva sobre uniforme; CUDA validado fisicamente. Dados e resultados históricos não são recomendações de aposta. MPI, validação oficial independente e análise financeira permanecem pendentes.
 
+## Próxima fase científica
+
+[Fundamentos v2 e gates de implementação](docs/audits/2026-12-12/review/FUNDAMENTOS-V2.md). Os seis textos prioritários foram recebidos; a proposta inicial não substitui revisão integral, validação prospectiva ou aceite.
+
 ## Documentação
 - [Usuário](docs/USER.md), [Administrador](docs/ADMIN.md), [Stargate](docs/STARGATE.md).
 - [Metodologia](docs/METHODOLOGY.md), [Avaliação](docs/EVALUATION.md), [Otimização](docs/OPTIMIZATION.md), [IA](docs/ML.md).

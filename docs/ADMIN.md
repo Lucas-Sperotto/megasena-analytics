@@ -3,9 +3,12 @@
 ## Pré-requisitos e isolamento
 Linux, Python 3.10+, módulo venv, Git e espaço local. GCC/G++/make para CPU, MPI e CUDA opcionais. Não instalar pacotes de sistema automaticamente. Use conta sem root, sem alterar Stargate Control, Cloudflare, SSH, firewall ou Docker. Escolha diretório próprio, por exemplo /srv/projects/megasena-analytics, com permissão de escrita. Para testar a candidata sem alterar instalação em uso, clone em outro diretório.
 
-    git clone --branch feat/scientific-lab-v1.0 https://github.com/Lucas-Sperotto/megasena-analytics.git megasena-analytics-rc
+    git clone --branch main https://github.com/Lucas-Sperotto/megasena-analytics.git megasena-analytics-rc
     cd megasena-analytics-rc
-    bash scripts/install.sh science
+    git log -1 --oneline
+    bash scripts/install.sh core
+
+Para reproduzir uma revisão histórica, confira o SHA registrado no manifesto e use `git switch --detach SHA` em checkout separado. Em CPU antiga (Stargate master), use `MEGASENA_VENV=data/venv-core bash scripts/install.sh core` e o Python desse ambiente; não reutilize ambiente científico que falhou com SIGILL. No hardware moderno, instale science/full em ambiente independente.
 
 core instala apenas venv, science instala dependências de XLSX/MILP/ML clássico, full acrescenta XGBoost, Parquet e PyTorch CPU. Os perfis opcionais precisam de rede e podem usar espaço substancial. A instalação não baixa sorteios nem ativa serviços. O script executa testes e grava evidências; examine os skips. Se venv estiver ausente, solicite ao administrador o pacote apropriado ao SO. Não use pip como root.
 

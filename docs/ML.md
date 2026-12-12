@@ -17,9 +17,13 @@ Optional:
     .venv/bin/python -m pip install -r requirements-xgboost.txt
     .venv/bin/python -m pip install -r requirements-deep.txt
 
-Deep models use CPU PyTorch, deterministic settings and one torch thread. GPU training is not supported in this milestone. Results depend on versions and hardware; record pip freeze and Git commit. JSON reports persist forecasts and protocol, not serialized trained weights. No untrusted pickle loading. Use a compute node for large experiments.
+CPU remains the default. The `--device cpu|cuda|auto` option supports explicit GPU training for XGBoost and the deep models, not the classical scikit-learn estimators. Use an isolated CUDA-enabled environment (the CPU requirements file is not a CUDA installer). Verify `torch.cuda.is_available()`, XGBoost device support, and actual device metadata; explicit CUDA must not silently fall back. The physical MyHoneyBee validation is documented in the December campaign. Before CUDA runs set `CUBLAS_WORKSPACE_CONFIG=:4096:8`; preserve package versions, driver, device and seeds. Determinism is not a cross-device bitwise guarantee. Results depend on versions and hardware; record pip freeze and Git commit. JSON reports persist forecasts and protocol, not serialized trained weights. No untrusted pickle loading. Use a compute node for large experiments.
 
 ## Commands
+    MEGASENA_TEST_CUDA=1 python -m unittest discover -s tests -p test_ml.py -v
+    python -m megasena ml --start 101 --end 150 --models uniform xgboost lstm gru transformer --device cuda --epochs 5
+
+Run the CUDA examples only in the validated GPU environment.
     python3 -m megasena ml --start 101 --end 150 --models uniform bayes --block 10
     .venv/bin/python -m megasena ml --start 101 --end 150 --models uniform bayes logistic forest mlp ensemble
     .venv/bin/python -m megasena ml --start 101 --end 150 --models uniform xgboost lstm gru transformer --epochs 5
