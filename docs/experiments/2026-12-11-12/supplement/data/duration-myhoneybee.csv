@@ -1,0 +1,12 @@
+stage,seconds
+Preparação/testes,19
+ML misto,242
+ML CPU,74
+Anomalia,91
+MILP 60,3
+MILP 12,300
+HPC 1M,12
+HPC 100M,34
+Enumeração,49
+Escalabilidade,104
+ZIP,2

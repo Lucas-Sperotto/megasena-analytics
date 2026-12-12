@@ -1,0 +1,212 @@
+{
+  "dataset_sha256": "d963a69dad2c264ba30625b3aa042bb5522d06dfe1e71b8ad3f55dc0a225163a",
+  "archive_sha256": "712577866f0fd376d14f73d6fdb79bf908ac3b9e636ac578c0a67d6cc19e8fc7",
+  "internal_hashes": 35,
+  "contests": 3097,
+  "frequency_10": 365,
+  "frequency_26": 250,
+  "pearson": 84.9615757184372,
+  "overlaps": [
+    1609,
+    1206,
+    254,
+    25,
+    1,
+    1,
+    0
+  ],
+  "overlap_pearson_unpooled": 55.332594593281264,
+  "pairs_with_at_least_5": [
+    [
+      308,
+      309
+    ]
+  ],
+  "null_probability_any_overlap_ge5": 0.01989776923294773,
+  "score_recheck": {
+    "02-ml-all.json": {
+      "uniform": {
+        "contests": 3057,
+        "brier": 0.09000000000000001,
+        "log_loss": 0.3250829733914482,
+        "absolute_errors": [
+          0.0,
+          0.0
+        ],
+        "A": 0.0,
+        "C": 0.0,
+        "calibration_slope_C_over_A": null
+      },
+      "bayes": {
+        "contests": 3057,
+        "brier": 0.09009897430053414,
+        "log_loss": 0.32565212339006266,
+        "absolute_errors": [
+          0.0,
+          0.0
+        ],
+        "A": 0.00012264035983003483,
+        "C": 1.183302964794734e-05,
+        "calibration_slope_C_over_A": 0.09648560770978276
+      },
+      "logistic": {
+        "contests": 3057,
+        "brier": 0.09002582331353641,
+        "log_loss": 0.32522576119393387,
+        "absolute_errors": [
+          0.0,
+          0.0
+        ],
+        "A": 2.8065585956042198e-05,
+        "C": 1.1211362098145383e-06,
+        "calibration_slope_C_over_A": 0.039947008823208646
+      },
+      "forest": {
+        "contests": 3057,
+        "brier": 0.0900901762737396,
+        "log_loss": 0.325570435898297,
+        "absolute_errors": [
+          1.3877787807814457e-17,
+          5.551115123125783e-17
+        ],
+        "A": 8.768141244303546e-05,
+        "C": -1.2474306482845816e-06,
+        "calibration_slope_C_over_A": -0.014226853942333648
+      },
+      "mlp": {
+        "contests": 3057,
+        "brier": 0.09017819807259281,
+        "log_loss": 0.3260864411957281,
+        "absolute_errors": [
+          0.0,
+          0.0
+        ],
+        "A": 0.00020507900841460557,
+        "C": 1.3440467910901667e-05,
+        "calibration_slope_C_over_A": 0.06553799930478134
+      },
+      "xgboost": {
+        "contests": 3057,
+        "brier": 0.09012426841134216,
+        "log_loss": 0.3256730934822799,
+        "absolute_errors": [
+          1.3877787807814457e-17,
+          0.0
+        ],
+        "A": 0.00012391033376601553,
+        "C": -1.790387880692047e-07,
+        "calibration_slope_C_over_A": -0.0014449060270250765
+      },
+      "lstm": {
+        "contests": 3057,
+        "brier": 0.09028146530315284,
+        "log_loss": 0.32661162615440914,
+        "absolute_errors": [
+          0.0,
+          0.0
+        ],
+        "A": 0.000330455473159628,
+        "C": 2.449508500339337e-05,
+        "calibration_slope_C_over_A": 0.07412522107497645
+      },
+      "gru": {
+        "contests": 3057,
+        "brier": 0.0903033938556603,
+        "log_loss": 0.3268131982119779,
+        "absolute_errors": [
+          0.0,
+          0.0
+        ],
+        "A": 0.00033295582460863177,
+        "C": 1.4780984474168088e-05,
+        "calibration_slope_C_over_A": 0.0443932299173387
+      },
+      "transformer": {
+        "contests": 3057,
+        "brier": 0.09029644281656113,
+        "log_loss": 0.3267599516137953,
+        "absolute_errors": [
+          0.0,
+          5.551115123125783e-17
+        ],
+        "A": 0.0003441317491596103,
+        "C": 2.384446629923794e-05,
+        "calibration_slope_C_over_A": 0.06928877198185726
+      },
+      "ensemble": {
+        "contests": 3057,
+        "brier": 0.09002857407739735,
+        "log_loss": 0.325240297680502,
+        "absolute_errors": [
+          0.0,
+          5.551115123125783e-17
+        ],
+        "A": 3.637856753700651e-05,
+        "C": 3.902245069825766e-06,
+        "calibration_slope_C_over_A": 0.10726769452524933
+      }
+    },
+    "03-ml-cpu.json": {
+      "uniform": {
+        "contests": 3057,
+        "brier": 0.09000000000000001,
+        "log_loss": 0.3250829733914482,
+        "absolute_errors": [
+          0.0,
+          0.0
+        ],
+        "A": 0.0,
+        "C": 0.0,
+        "calibration_slope_C_over_A": null
+      },
+      "xgboost": {
+        "contests": 3057,
+        "brier": 0.09012426825082814,
+        "log_loss": 0.3256730925812438,
+        "absolute_errors": [
+          0.0,
+          0.0
+        ],
+        "A": 0.0001239102812605049,
+        "C": -1.7898478381827085e-07,
+        "calibration_slope_C_over_A": -0.0014444708057919674
+      },
+      "lstm": {
+        "contests": 3057,
+        "brier": 0.09028152184984338,
+        "log_loss": 0.32661191227168906,
+        "absolute_errors": [
+          1.3877787807814457e-17,
+          5.551115123125783e-17
+        ],
+        "A": 0.0003304668163763648,
+        "C": 2.4472483266485107e-05,
+        "calibration_slope_C_over_A": 0.07405428337656052
+      },
+      "gru": {
+        "contests": 3057,
+        "brier": 0.090303389484373,
+        "log_loss": 0.32681320849269146,
+        "absolute_errors": [
+          0.0,
+          0.0
+        ],
+        "A": 0.00033294411693920415,
+        "C": 1.4777316283102008e-05,
+        "calibration_slope_C_over_A": 0.04438377352617514
+      },
+      "transformer": {
+        "contests": 3057,
+        "brier": 0.09029644286424651,
+        "log_loss": 0.3267599518775929,
+        "absolute_errors": [
+          0.0,
+          0.0
+        ],
+        "A": 0.00034413175604411177,
+        "C": 2.3844445898801536e-05,
+        "calibration_slope_C_over_A": 0.06928871131481713
+      }
+    }
+  }
+}
