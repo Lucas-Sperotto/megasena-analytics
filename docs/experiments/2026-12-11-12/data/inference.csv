@@ -1,0 +1,4 @@
+test,statistic,p,holm
+uniformity,84.9615757184372,0.00344,0.01032
+overlap_distribution,7.63873482988681,0.1035,0.11632
+max_lag1,20.96,0.05816,0.11632

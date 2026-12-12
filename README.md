@@ -32,6 +32,13 @@ Ajuste os intervalos aos dados disponíveis. O painel é somente leitura e priva
 
 MPI e CUDA são opcionais. Experimentos pesados devem usar nós alocados. Veja [HPC](docs/HPC.md).
 
+## Resultados experimentais
+
+- [Campanha de 11–12/12/2026: relatório integrado, gráficos, tabelas, validação e carteira experimental](docs/experiments/2026-12-11-12/README.md).
+- [Protocolo e rastreabilidade](docs/experiments/2026-12-11-12/REPRODUCIBILITY.md).
+
+3.097 concursos; dez modelos comparados sem vantagem preditiva sobre uniforme; CUDA validado fisicamente. Dados e resultados históricos não são recomendações de aposta. MPI, validação oficial independente e análise financeira permanecem pendentes.
+
 ## Documentação
 - [Usuário](docs/USER.md), [Administrador](docs/ADMIN.md), [Stargate](docs/STARGATE.md).
 - [Metodologia](docs/METHODOLOGY.md), [Avaliação](docs/EVALUATION.md), [Otimização](docs/OPTIMIZATION.md), [IA](docs/ML.md).
@@ -41,4 +48,4 @@ MPI e CUDA são opcionais. Experimentos pesados devem usar nós alocados. Veja [
     bash scripts/acceptance.sh
     PYTHON=.venv/bin/python NATIVE=1 EXACT=1 bash scripts/acceptance.sh
 
-A segunda linha requer recursos alocados e compiladores. Examine skips e evidências. A candidata ainda exige validação com dados oficiais e ambiente Stargate. Não há evidência de vantagem preditiva prospectiva. Não habilite os serviços antes do aceite.
+A segunda linha requer recursos alocados e compiladores. Examine skips e evidências. O núcleo core foi aceito fisicamente no Stargate, e CUDA/ML no MyHoneyBee; a candidata ainda exige validação independente dos dados oficiais e demais gates de release. Não há evidência de vantagem preditiva prospectiva. Não habilite os serviços antes do aceite.
