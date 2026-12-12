@@ -1,0 +1,22 @@
+id,categoria,risco,probabilidade,impacto,nivel,achados_relacionados,mitigacao_proposta,responsavel_sugerido
+R01,Científico,"Interpretação da rejeição global como sinal explorável, viés físico ou fraude",média,alto,alto,AUD-03; AUD-30,"Relatar tamanho de efeito, IC, cota do oráculo (~0,019% de Brier) e heterogeneidade temporal; manter linguagem cautelosa",autor
+R02,Científico,Conclusão sensível a escolhas analíticas não pré-registradas (agrupamento 4+),alta,médio,alto,AUD-02,"Publicar as duas versões, a cronologia e a análise de sensibilidade; pré-especificar testes futuros",autor
+R03,Científico,Estudo prospectivo inconclusivo por poder insuficiente (200 concursos),alta,médio,alto,AUD-30,"Desenho sequencial de horizonte longo com e-processo, futilidade e poder declarado",autor
+R04,Científico,Pré-registro contestável (data de commit falsificável),média,alto,alto,AUD-31,Carimbo RFC 3161 ou OpenTimestamps mais depósito externo antes de cada sorteio,autor
+R05,Científico,Não estacionariedade invalida premissa de modelos treinados no histórico completo,média,médio,médio,AUD-03,Análise de ponto de mudança pré-especificada; modelos com janela ou com detecção de regime,autor
+R06,Científico,Modelos profundos avaliados sem treino adequado,alta,baixo,médio,AUD-08,"Inicialização no uniforme, parada antecipada e validação temporal",autor
+R07,Dados,Erro histórico de transcrição (ex.: concursos 308/309) não detectado,baixa,médio,baixo,AUD-23,Conferência com o registro oficial da CAIXA; tabela de revisões,autor
+R08,Dados,Base sem confirmação contra a fonte oficial (gate G04),média,médio,médio,§10.1,Importar o XLSX oficial e comparar o digest; publicar o resultado,autor
+R09,Reprodutibilidade,Evidências brutas inacessíveis a terceiros,alta,médio,médio,AUD-22,Publicar os ZIPs revisados com DOI e assinatura; verificação na CI,autor
+R10,Reprodutibilidade,Deriva de dependências: a CI testa versões não validadas fisicamente,alta,médio,médio,"AUD-16, AUD-01",Lockfiles com hashes por perfil; fechar a PR #13,autor
+R11,Operacional,Administrador instala a branch obsoleta com bug (generate),média,médio,médio,AUD-04,Corrigir ADMIN.md; arquivar as branches antigas com tags,autor
+R12,Operacional,Coletores simultâneos por locks distintos (cron do STARGATE e daily.sh),baixa,baixo,baixo,AUD-24,Lock único documentado,autor
+R13,Operacional,CPU antiga (Xeon 5160) incompatível com a pilha científica (SIGILL),alta,baixo,médio,AUD-25,Ambiente core separado; NumPy < 2.4 ou build sem baseline,administrador
+R14,Segurança,Exposição pública do dashboard sem autenticação,baixa,alto,médio,AUD-15,Cloudflare Access com validação de JWT; bind em loopback; servidor de produção,administrador
+R15,Segurança,DoS local do dashboard monothread,baixa,baixo,baixo,AUD-14,ThreadingHTTPServer com limites,autor
+R16,Segurança,Cadeia de suprimentos: dependências sem hash e ruff não fixado,média,médio,médio,AUD-16,--require-hashes; fixar ferramentas; Dependabot e pip-audit,autor
+R17,Segurança,XLSX malicioso com tamanhos falsificados,muito baixa,baixo,baixo,AUD-36,Descompressão com contagem real,autor
+R18,Comunicação,Leitura de 'ganho de cobertura' como 'mais chance de prêmio',média,médio,médio,AUD-10,Relatar probabilidades exatas junto da cobertura,autor
+R19,Comunicação,Speedups entre binários lidos como eficiência paralela,média,baixo,médio,"AUD-12, AUD-13",Publicar apenas o speedup com o mesmo binário; IC das repetições,autor
+R20,Governança,Proteção de branch e checks obrigatórios desconhecidos,média,médio,médio,AUD-42,Verificar e registrar as configurações do GitHub,autor
+R21,Qualidade,Regressão estatística silenciosa por falta de testes de validade,média,médio,médio,AUD-32,Testes de tamanho e valores de referência,autor

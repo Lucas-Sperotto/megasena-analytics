@@ -1,0 +1,52 @@
+id,fonte_documental,afirmacao,evidencia_e_metodo_da_auditoria,situacao,referencia_no_relatorio
+T01,docs/experiments/2026-12-11-12/README.md:3,"Base congelada de 3.097 concursos (11/03/1996 a 10/12/2026), 18.582 dezenas",Base reconstruída de fonte terceira; contagem e datas,REPRODUZIDO,§10.1
+T02,docs/experiments/2026-12-11-12/evidence-manifest.json:2,dataset_sha256 = d963a69d…163a,SHA-256 normalizado no formato do projeto,REPRODUZIDO,§10.1
+T03,docs/experiments/2026-12-11-12/evidence-manifest.json:3,sqlite_sha256 = 46a8307b…,Backup SQLite não publicado,NÃO VERIFICÁVEL,AUD-22
+T04,docs/experiments/2026-12-11-12/README.md:13,3 ZIPs com CRC íntegro e 102 hashes internos válidos,ZIPs ausentes do repositório,NÃO VERIFICÁVEL,AUD-22
+T05,docs/experiments/2026-12-11-12/README.md:25,"Frequência esperada de 309,7; soma média de 183,057475; variância de 1.596,763891",Recomputação independente,REPRODUZIDO,§5.7
+T06,docs/experiments/2026-12-11-12/README.md:25,"Dezena 10: 365 (+17,86%); 26: 250 (−19,28%)",Recomputação independente,REPRODUZIDO,§6.2
+T07,docs/experiments/2026-12-11-12/README.md:29-34,"Testes globais: estatísticas, p e Holm (49.999 réplicas, seed 42)","Código do projeto, MC independente (10⁶), assintótico e razão de verossimilhança",REPRODUZIDO,§6.1
+T08,docs/experiments/2026-12-11-12/README.md:34,Uniformidade rejeita a 5%; interseções e lag-1 não rejeitam,MC com versão agrupada e não agrupada,REPRODUZIDO COM RESSALVA,AUD-02
+T09,docs/experiments/2026-12-11-12/README.md:34,"Preliminares: 3.095/199 com Holm 0,045; 3.097/9.999 com 0,0108",Execuções não publicadas,NÃO VERIFICÁVEL,§10.4
+T10,docs/experiments/2026-12-11-12/README.md:36-45,Testes por dezena (top 6) e só a 26 rejeita por Holm,"scipy binomtest, Holm e BH próprios",REPRODUZIDO,§6.2
+T11,docs/experiments/2026-12-11-12/README.md:45,"Pares: menor Holm 0,954428, menor BH 0,513845; pares mais frequentes",Recomputação independente,REPRODUZIDO,§6.6
+T12,docs/experiments/2026-12-11-12/README.md:45,Trios: máximo de 8 ocorrências,Recomputação independente,REPRODUZIDO,§6.6
+T13,docs/experiments/2026-12-11-12/README.md:45,955/3.097 com 3 pares; 1.301/3.097 com consecutivos; 1.609/3.096 sem repetição,Recomputação independente,REPRODUZIDO,§5.7
+T14,docs/experiments/2026-12-11-12/README.md:49-56,"Contagens por terço (26, 10, 21, 55, 53)",Recomputação mais teste de homogeneidade,REPRODUZIDO (análise adicional),AUD-03
+T15,docs/experiments/2026-12-11-12/README.md:60-70,"Backtest de 464.400 jogos: médias, quadras, quinas e deltas",evaluate com o código do projeto,REPRODUZIDO,§1.2
+T16,docs/experiments/2026-12-11-12/README.md:70,Todos os IC de diferença média incluem zero,evaluate com o código do projeto,REPRODUZIDO,§1.2
+T17,docs/experiments/2026-12-11-12/README.md:70,Semente única: balanceada 17 contra uniforme 9,backtest com o código do projeto,REPRODUZIDO,RESULTADOS §5
+T18,docs/experiments/2026-12-11-12/README.md:76,1.834.200 previsões marginais,Aritmética,FATO,§5.7
+T19,docs/experiments/2026-12-11-12/README.md:78-89,"Brier e log loss de uniforme, Bayes, logística, forest, MLP e ensemble",ml com o código do projeto,REPRODUZIDO,§7.1
+T20,docs/experiments/2026-12-11-12/README.md:78-89,"Brier e log loss de XGBoost, LSTM, GRU e Transformer",Bibliotecas e GPU ausentes; previsões nos ZIPs,NÃO VERIFICÁVEL (coerência interna ok),§7.1
+T21,docs/experiments/2026-12-11-12/README.md:94,Todos os nove alternativos têm erro maior e IC acima de zero,ml.csv mais reprodução de 5 dos 9,PARCIALMENTE REPRODUZIDO,§7.1
+T22,docs/experiments/2026-12-11-12/README.md:94,Treino do XGBoost em GPU confirmado; CPU e CUDA próximos,Sem GPU,NÃO VERIFICÁVEL,§7.7
+T23,docs/experiments/2026-12-11-12/README.md:98-105,Top 5 de anomalias do Isolation Forest,anomaly com o código do projeto,REPRODUZIDO,§7.6
+T24,docs/experiments/2026-12-11-12/README.md:110-127,"Objetivos de otimização (U60, U12, U8) e exato 184",optimize com o código do projeto,REPRODUZIDO (heurísticas e exato),§8.1
+T25,docs/experiments/2026-12-11-12/README.md:128,"MILP U60 ótimo 760 gap 0; U12 626, limite 668, gap 6,7%",Cota trivial de 760 conferida; MILP U12 não executado,PARCIAL,§8.1
+T26,docs/experiments/2026-12-11-12/README.md:128,"Ganho sobre uniforme de 21,79%; sobre genético de 1,13%",Aritmética correta; interpretação,FATO COM RESSALVA,AUD-10
+T27,docs/experiments/2026-12-11-12/README.md:136-160,Tempos de HPC no Stargate e no MyHoneyBee,Hardware indisponível,NÃO VERIFICÁVEL,§9.3
+T28,docs/experiments/2026-12-11-12/README.md:163,"3,92×10⁹/s; 76,47×; 36,15×",Aritmética sobre hpc.csv,FATO (aritmética) COM RESSALVA,AUD-12
+T29,docs/experiments/2026-12-11-12/README.md:165-171,Tabela OpenMP (speedup e eficiência),Recomputação da razão,INCONSISTÊNCIA DE APRESENTAÇÃO,AUD-13
+T30,docs/experiments/2026-12-11-12/README.md:178-188,"Histogramas exato, nativo 100M e Python 1M",Execução local,REPRODUZIDO,§9.1
+T31,docs/experiments/2026-12-11-12/README.md:178,"Histogramas de C, C++, OpenMP e CUDA coincidem com a teoria",CPU executado; CUDA não,PARCIALMENTE REPRODUZIDO,§9.1
+T32,docs/experiments/2026-12-11-12/PORTFOLIO.md:14-20,"Carteira: 33 dezenas, interseção 1, 90/120/90/36 subconjuntos, P(≥4), P(≥5), P(6)",Enumeração completa em C,REPRODUZIDO,§5.3
+T33,docs/experiments/2026-12-11-12/PORTFOLIO.md:3,Não é prova de ótimo global para seis jogos,Teorema de exclusividade,CONTESTADO (subestima),AUD-11
+T34,docs/METHODOLOGY.md:3,"C(60,6), P(X=k) e P(sena)=m/C(60,6)",Cálculo exato,FATO,§5.1
+T35,docs/METHODOLOGY.md:5,"Pearson calibrado por MC sem reposição, não qui-quadrado ingênuo",Código e autovalores 54/59,FATO,§5.2
+T36,docs/METHODOLOGY.md:38,Interseções agrupadas em 4+,Código,FATO (sensibilidade não relatada),AUD-02
+T37,docs/HPC.md:5,Histogramas idênticos independentemente do número de workers,C e OpenMP com 1 e 2 threads,REPRODUZIDO,§9.1
+T38,docs/HPC.md:7,"Enumeração lexicográfica completa igual a C(6,k)C(54,6−k)",Execução e demonstração,REPRODUZIDO,§5.6
+T39,docs/ML.md:20,Treino em GPU não suportado,CLI e PR #15,CONTRADITO,AUD-05
+T40,docs/ADMIN.md:6,Instalar candidata pela branch feat/scientific-lab-v1.0,Execução de generate na branch,DEFEITO REPRODUZIDO,AUD-04
+T41,docs/PREDICTABILITY.md:10,q(S) normalizada por e6; programação dinâmica O(60·6); pesos iguais dão uniforme,Enumeração N=12 e N=20; implementação,FATO,PROPOSTA §2
+T42,docs/PREDICTABILITY.md:12,Produto dos fatores é martingal; limiar 20 dá nível 5%,"Demonstração e simulação (2,9% até 2.000)",FATO,PROPOSTA §6
+T43,docs/PREDICTABILITY.md:11,200 concursos como tamanho inicial,Simulação de poder,SUBDIMENSIONADO,AUD-30
+T44,docs/PREDICTABILITY.md:4,Os nove alternativos perderam para o uniforme,Reprodução de 5 dos 9,PARCIALMENTE REPRODUZIDO,§7
+T45,docs/INTEGRATION-AUDIT-20261212.md:7,Squash merges com árvores idênticas,git diff,REPRODUZIDO,§4
+T46,docs/INTEGRATION-AUDIT-20261212.md:12-13,#11 e #12 com mergeable=false,git merge-tree e refs de merge do GitHub,NÃO CONFIRMADO,AUD-06
+T47,docs/INTEGRATION-AUDIT-20261212.md:14,#13 inválida (rótulo local),packaging 26.3,REPRODUZIDO,AUD-01
+T48,docs/AUDIT.md:18,Contagens combinatórias independentes; ≥4 = 21.790,Cálculo exato,FATO,§5.1
+T49,docs/DASHBOARD.md:34,"Somente JSON regulares, sem symlink, até 24 MiB, Host validado, CSP restritiva",Teste dinâmico,FATO,§12.1
+T50,README.md:42,CUDA validado fisicamente,Sem GPU nem ZIPs,NÃO VERIFICÁVEL,AUD-22
+T51,docs/experiments/2026-12-11-12/REPRODUCIBILITY.md:98-99,"75 testes (66 ok, 9 pulados) no Stargate; 77 (76 ok) no PC",Logs não publicados; nesta auditoria foram 79 testes,NÃO VERIFICÁVEL,§14
