@@ -1,0 +1,6 @@
+# Preserve audited original bytes across platforms.
+docs/audits/2026-12-12/claude/** -text
+docs/audits/2026-12-12/gemini/** -text
+docs/audits/2026-12-12/review/candidatos-do-log-gemini.csv -text
+docs/audits/2026-12-12/review/recheck_campaign.json -text
+docs/experiments/2026-12-11-12/supplement/** -text

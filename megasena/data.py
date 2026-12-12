@@ -8,10 +8,35 @@ import math
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from contextlib import closing
+from contextlib import closing, contextmanager
 from urllib.request import Request, urlopen
 
 API = "https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena"
+
+@contextmanager
+def writer_lock(path):
+    """Serialize CLI collectors for the same canonical database on Linux.
+
+    The persistent sidecar must not be removed while collectors may be active.
+    SQLite transactions still protect the database from non-cooperating writers.
+    """
+    import fcntl
+    import os
+    target=Path(path).resolve()
+    target.parent.mkdir(parents=True,exist_ok=True)
+    lock=target.with_name(target.name+".collect.lock")
+    fd=os.open(lock,os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW|os.O_NONBLOCK,0o600)
+    try:
+        import stat
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError("Arquivo de lock inválido")
+        try:
+            fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError("Outra coleta está ativa para esta base") from exc
+        yield
+    finally:
+        os.close(fd)
 
 def connect(path):
     path = Path(path)

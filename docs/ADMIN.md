@@ -61,3 +61,20 @@ Use apenas depois do aceite. Se já existem unidades, inspecione e atualize deli
     systemctl --user stop megasena-daily.service
 
 Logs: journalctl --user -u megasena-daily.service. Experimentos pesados ficam em nós alocados via Slurm, não na rotina diária do master. Não ativar rotina até que a base esteja completa e o consumo medido.
+
+## Execução longa sem tmux
+
+Use um diretório novo por execução, com PYTHON apontando para o ambiente já validado:
+
+    PYTHON=data/venv-core/bin/python nohup nice -n 10 bash scripts/run-report.sh reports/infer-NEW backups/rodada-completa-20261211T125746Z/draws.sqlite infer --reps 49999 --seed 42 > reports/infer-NEW.launch.log 2>&1 < /dev/null &
+
+status.txt registra running, failed ou complete. Somente JSON validado é publicado como result.json; result.tmp e stderr.log preservam diagnóstico. Interrupção abrupta pode deixar running; confira o processo antes de iniciar nova execução. Não sobrescrever diretórios de experimentos, não ler result.tmp como resultado. O coletor CLI usa lock por banco para sync/bulk; o lock da agenda diária é independente. Não apague o arquivo de lock.
+
+## Dependências e evidências
+
+O perfil core não possui dependências externas (requirements-core.txt). Capture versões efetivas de cada ambiente, sem reinstalar:
+
+    data/venv-core/bin/python scripts/capture-environment.py reports/env-core-NEW
+    bash scripts/verify-public-evidence.sh
+
+No PC use .venv-cuda/bin/python para a captura em outro diretório. pip-freeze e metadados não são lockfiles com hashes de wheels. Para ciência/full/CUDA ainda é necessário preparar conjuntos de wheels aprovados por plataforma, fixar hashes, e instalar/testar em venv descartável com pip --require-hashes. Não misture índices CPU/CUDA nem altere o ambiente validado. A CI valida sintaxe dos requirements e fixa as versões do linter e do validador.

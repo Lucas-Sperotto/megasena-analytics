@@ -45,6 +45,8 @@ O dashboard em /campaigns navega os resultados históricos versionados, gráfico
 
 ## Próxima fase científica
 
+[Gate de engenharia v1.1](docs/audits/2026-12-12/review/ACEITE-V1.1.md): rastreabilidade do aceite, execução longa, integridade, backup e dependências. Candidata, não release estável.
+
 [Fundamentos v2 e gates de implementação](docs/audits/2026-12-12/review/FUNDAMENTOS-V2.md). Os seis textos prioritários foram recebidos; a proposta inicial não substitui revisão integral, validação prospectiva ou aceite.
 
 ## Documentação
