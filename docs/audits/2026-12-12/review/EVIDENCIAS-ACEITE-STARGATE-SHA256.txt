@@ -1,0 +1,8 @@
+# SHA-256 dos artefatos recebidos; arquivos brutos permanecem em arquivo local, não neste repositório.
+529ac2f771cd583dabcaa9f1d07aa267efbc7628fc0fb89751fe50511045f045  aceite-v11-stargate.tar.gz
+ccc3ad319ace7a3b5119a1fa85535390790584e8bde40611417b666ea7bd5d4d  reports/inference-post-audit-49999.json
+c7ad4c44a108c0f88aa2b36ff4c04ba0de25a41ecc28ad7553479dc682c2f55f  reports/acceptance-20261212T234518Z-1948842/benchmark.json
+980842bf64777f32d274182e3459d915f2794ad3dbd6aef0e508d9108016840d  reports/acceptance-20261212T234518Z-1948842/enumeration.json
+04cc1981431f2d610c25a1ecf7ac9c79994785e22707d5120e7a9fb12742ca33  reports/verify-backup-v11-20261213T030658Z.json
+66de02e6d2d4a084ea4e451095eefe5bacf1a929f1745259b1acac64da83a298  reports/restore-v11-20261213T030658Z.json
+184dfe5e5253ecd71b0e3e734d3e1d2afa0ee214762e847cae11a1fa450fc71d  reports/audit-restore-v11-20261213T030658Z.json
