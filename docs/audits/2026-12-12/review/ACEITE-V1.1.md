@@ -10,7 +10,7 @@ MyHoneyBee: 24/24 suplementos SHA-256 OK; Stargate: quatro testes de inferência
 |---|---|---|
 | AUD-01 | PR13 rejeitada; validador PEP 508 em CI | CI da PR22 aprovada |
 | AUD-04/05/06 | PR19 corrige manuais e consolida PR11/12 | revisão documental |
-| AUD-16 | ferramentas CI fixadas, captura ambiente, core sem dependências | locks com hashes de wheels ciência/full/CUDA e instalação isolada em ambientes compatíveis |
+| AUD-16 | ferramentas CI fixadas, captura ambiente, core sem dependências | aprovado no escopo físico CPython3.12 Linux x86_64; ver ACEITE-LOCKFILES-20261213.md |
 | AUD-19 | manifesto removido em falha de backup; destino reservado, teste de falha | restore físico em destino novo aprovado; ver conferência complementar |
 | AUD-22 | PR21 publica 24 arquivos e manifesto; CI verifica 24+14, atributos preservam bytes | quatro ZIPs locais, licença/privacidade/assinatura e depósito autorizado |
 | AUD-24 | lock por base para coletores CLI, relatório publicado só após JSON válido | testes físicos core aprovados; não usar coletores antigos simultaneamente |
@@ -28,6 +28,10 @@ A coleta oficial, MPI físico, testes estatísticos de tamanho/poder, validaçã
 
 ## Atualização 13/12/2026
 
-Aceite físico core e CUDA, recuperação do backup e conferência do JSON integral do Stargate aprovados na revisão e6bbfb7857a0f5eafaf87554dbafbaabcf4b2ac5 (inferência na revisão anterior e6fcb76). A suíte MyHoneyBee teve 85 aprovados, 1 skip MPI, 0 falhas; o pacote completo foi recebido e conferido em [ACEITE-MYHONEYBEE-20261213.md](ACEITE-MYHONEYBEE-20261213.md). A documentação da evidência não muda o código validado. Permanecem bloqueados o fechamento formal e a release: locks científicos por perfil com hashes e reinstalação isolada, política de depósito dos ZIPs, governança da main. A validação de MPI distribuído e testes estatísticos de tamanho/poder não são substituídos por este aceite. Não há vantagem preditiva demonstrada.
+Aceite físico core e CUDA, recuperação do backup e conferência do JSON integral do Stargate aprovados na revisão e6bbfb7857a0f5eafaf87554dbafbaabcf4b2ac5 (inferência na revisão anterior e6fcb76). A suíte MyHoneyBee teve 85 aprovados, 1 skip MPI, 0 falhas; o pacote completo foi recebido e conferido em [ACEITE-MYHONEYBEE-20261213.md](ACEITE-MYHONEYBEE-20261213.md). A documentação da evidência não muda o código validado. Permanecem bloqueados o fechamento formal e a release: custódia dos ZIPs e governança da main. A validação de MPI distribuído e testes estatísticos de tamanho/poder não são substituídos por este aceite. Não há vantagem preditiva demonstrada.
 
-Inventário de 41 distribuições e benchmarks do MyHoneyBee conferidos. A ferramenta de geração de locks e o [procedimento](../../../../locks/README.md) estão preparados; downloads e reinstalações ainda não executados. Não confundir snapshot com lock final.
+Inventário, downloads, reinstalações isoladas e [lockfiles definitivos](../../../../locks/v1.1/linux-x86_64-cp312/) conferidos. Veja [aceite dos lockfiles](ACEITE-LOCKFILES-20261213.md). Os hashes dos wheels constam nos manifests; os binários permanecem fora do Git. Não confundir snapshot com lock final.
+
+## Custódia e governança
+
+A [política de arquivo privado](ARQUIVO-PRIVADO-V1.1.md) e os sete hashes de originais foram registrados. A cópia privada secundária e a conferência pelo proprietário ainda precisam ser comprovadas. A API segue informando main protected=false e rulesets vazios. O conector não oferece alteração administrativa. Nenhuma release até comprovar esses gates.
