@@ -78,6 +78,24 @@ class LockToolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mod.validate_versions("cuda", common, versions, common)
 
+    def test_cpu_only_xgboost_distribution(self):
+        versions = mod.pinned(mod.SNAPSHOT.read_text())
+        common = mod.cpu_constraints(versions)
+        self.assertEqual(common["xgboost-cpu"], versions["xgboost"])
+        self.assertNotIn("xgboost", common)
+        full = {n: common[n] for n in mod.FULL + mod.TOOLCHAIN}
+        full["torch"] = "2.9.1+cpu"
+        mod.validate_versions("full-cpu", full, versions, common)
+        wrong = dict(full, xgboost=versions["xgboost"])
+        with self.assertRaises(ValueError):
+            mod.validate_versions("full-cpu", wrong, versions, common)
+        with self.assertRaises(ValueError):
+            mod.validate_versions("full-cpu", dict(full, **{"nvidia-nccl-cu13": "2.27.7"}),
+                                  versions, common)
+        with self.assertRaises(ValueError):
+            mod.validate_versions("full-cpu", {n: v for n, v in full.items()
+                                                if n != "xgboost-cpu"}, versions, common)
+
 
 if __name__ == "__main__":
     unittest.main()

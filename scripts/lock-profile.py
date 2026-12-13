@@ -27,7 +27,7 @@ TORCH = {"cuda": "https://download.pytorch.org/whl/cu130",
          "full-cpu": "https://download.pytorch.org/whl/cpu"}
 TOOLCHAIN = ("pip", "setuptools", "wheel", "packaging")
 SCIENCE = ("openpyxl", "defusedxml", "scipy", "scikit-learn")
-FULL = SCIENCE + ("xgboost", "pyarrow")
+FULL = SCIENCE + ("xgboost-cpu", "pyarrow")
 
 
 def pinned(text):
@@ -116,6 +116,14 @@ def copy_wheelhouse(source, destination):
             raise ValueError("Copy hash mismatch: " + path.name)
 
 
+def cpu_constraints(versions):
+    common = {n: v for n, v in versions.items()
+              if n not in ("torch", "triton", "xgboost") and not n.startswith("nvidia-")}
+    # Same upstream release, distinct CPU-only distribution on PyPI.
+    common["xgboost-cpu"] = versions["xgboost"]
+    return common
+
+
 def validate_versions(profile, actual, versions, common):
     if profile == "cuda":
         if actual != versions:
@@ -132,7 +140,9 @@ def validate_versions(profile, actual, versions, common):
         raise ValueError("Unexpected CUDA dependency in CPU profile")
     if profile == "full-cpu" and actual.get("torch") != "2.9.1+cpu":
         raise ValueError("Expected explicit CPU wheel")
-    if profile == "science" and any(n in actual for n in ("torch", "xgboost", "pyarrow")):
+    if "xgboost" in actual:
+        raise ValueError("Use xgboost-cpu, not the GPU-enabled xgboost distribution")
+    if profile == "science" and any(n in actual for n in ("torch", "xgboost-cpu", "pyarrow")):
         raise ValueError("Unexpected full-profile dependency in science profile")
 
 
@@ -154,8 +164,7 @@ def build(profile, out, reuse=None):
         env.pop("MEGASENA_TEST_CUDA", None)
         env.update(PIP_CONFIG_FILE=os.devnull, PIP_DISABLE_PIP_VERSION_CHECK="1",
                    OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
-        common = {n: v for n, v in versions.items()
-                  if n != "torch" and not n.startswith("nvidia-") and n != "triton"}
+        common = cpu_constraints(versions)
         constraints = out / "constraints.txt"
         constraints.write_text("".join(f"{n}=={v}\n" for n, v in sorted(common.items())))
         downloader = [sys.executable, "-m", "pip", "download", "--only-binary=:all:",
@@ -225,7 +234,9 @@ def build(profile, out, reuse=None):
             execute([python, "-c", "import torch; assert torch.cuda.is_available()"],
                     out / "cuda-check.log", env)
         elif profile == "full-cpu":
-            execute([python, "-c", "import torch; assert torch.version.cuda is None"],
+            execute([python, "-c",
+                     "import torch, xgboost; assert torch.version.cuda is None; "
+                     "info=xgboost.build_info(); print(info); assert info.get('USE_CUDA') is False"],
                     out / "cpu-check.log", env)
         execute([python, "-m", "unittest", "discover", "-s", "tests", "-v"],
                 out / "tests.log", env)
