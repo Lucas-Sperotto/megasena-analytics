@@ -1,0 +1,330 @@
+{
+  "cloudpickle": {
+    "bytes": 22399,
+    "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+    "version": "3.1.3"
+  },
+  "defusedxml": {
+    "bytes": 25604,
+    "filename": "defusedxml-0.7.1-py2.py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+    "version": "0.7.1"
+  },
+  "et-xmlfile": {
+    "bytes": 18059,
+    "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+    "version": "2.0.0"
+  },
+  "filelock": {
+    "bytes": 162475,
+    "filename": "filelock-4.2.4-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+    "version": "4.2.4"
+  },
+  "fsspec": {
+    "bytes": 221738,
+    "filename": "fsspec-2026.9.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+    "version": "2026.9.0"
+  },
+  "jinja2": {
+    "bytes": 134899,
+    "filename": "jinja2-3.1.6-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+    "version": "3.1.6"
+  },
+  "joblib": {
+    "bytes": 306115,
+    "filename": "joblib-1.6.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+    "version": "1.6.0"
+  },
+  "markupsafe": {
+    "bytes": 22947,
+    "filename": "markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "d6dd0be5b5b189d31db7cda48b91d7e0a9795f31430b7f271219ab30f1d3ac9d",
+    "version": "3.0.3"
+  },
+  "mpmath": {
+    "bytes": 536198,
+    "filename": "mpmath-1.3.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+    "version": "1.3.0"
+  },
+  "narwhals": {
+    "bytes": 510583,
+    "filename": "narwhals-2.31.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "0c24d825592f8dee23e9fc869d7a129456481f6e7708def3091d04f68efafde6",
+    "version": "2.31.0"
+  },
+  "networkx": {
+    "bytes": 2142205,
+    "filename": "networkx-3.7-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+    "version": "3.7"
+  },
+  "numpy": {
+    "bytes": 15720599,
+    "filename": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507",
+    "version": "2.5.5"
+  },
+  "nvidia-cublas": {
+    "bytes": 419392356,
+    "filename": "nvidia_cublas-13.0.0.19-py3-none-manylinux_2_27_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "f6723af2e8e2600a11dc384037d90d9bf93070e346c24ef2e8f9001658c99896",
+    "version": "13.0.0.19"
+  },
+  "nvidia-cuda-cupti": {
+    "bytes": 10718148,
+    "filename": "nvidia_cuda_cupti-13.0.48-py3-none-manylinux_2_25_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "417699e216b23d81bc0bbcb7032352f81b9c5372ef73c097a01abb83125a3d09",
+    "version": "13.0.48"
+  },
+  "nvidia-cuda-nvrtc": {
+    "bytes": 90214268,
+    "filename": "nvidia_cuda_nvrtc-13.0.48-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "87e13d186905a35e7c04ad553a2abded0fba22f93b43d02e5da6f6cf73fb4d0a",
+    "version": "13.0.48"
+  },
+  "nvidia-cuda-runtime": {
+    "bytes": 2242632,
+    "filename": "nvidia_cuda_runtime-13.0.48-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "5b54d12087a1abff81a4cbfa6556876e3afea1fc60da2e0816da374619810c89",
+    "version": "13.0.48"
+  },
+  "nvidia-cudnn-cu13": {
+    "bytes": 348571624,
+    "filename": "nvidia_cudnn_cu13-9.13.0.50-py3-none-manylinux_2_27_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "2150b4850725d30653ec3e365f0732e3e2e3eb8633cf3bd2d3117628dea8b4f9",
+    "version": "9.13.0.50"
+  },
+  "nvidia-cufft": {
+    "bytes": 214085489,
+    "filename": "nvidia_cufft-12.0.0.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "9f160b1f018e80bcb0d7c0fa50564b042fa26b13edc1b1ff14b6375a9edd2812",
+    "version": "12.0.0.15"
+  },
+  "nvidia-cufile": {
+    "bytes": 1223104,
+    "filename": "nvidia_cufile-1.15.0.42-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "c8f9813eff24d61586699c615e39817e2b4e4f642cace32733c2ab6f663a7eab",
+    "version": "1.15.0.42"
+  },
+  "nvidia-curand": {
+    "bytes": 59544258,
+    "filename": "nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "1aee33a5da6e1db083fe2b90082def8915f30f3248d5896bcec36a579d941bfc",
+    "version": "10.4.0.35"
+  },
+  "nvidia-cusolver": {
+    "bytes": 193474165,
+    "filename": "nvidia_cusolver-12.0.3.29-py3-none-manylinux_2_27_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "6f54c2eed5edab54c224dd1852dde80ba76b2b78e6d3ce7344fef5dfc66d16ab",
+    "version": "12.0.3.29"
+  },
+  "nvidia-cusparse": {
+    "bytes": 140247612,
+    "filename": "nvidia_cusparse-12.6.2.49-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "efcf0b01e3a0827c144feff5391456b8a06e9ce63dcd51c0943e32e605251952",
+    "version": "12.6.2.49"
+  },
+  "nvidia-cusparselt-cu13": {
+    "bytes": 169884119,
+    "filename": "nvidia_cusparselt_cu13-0.8.0-py3-none-manylinux2014_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "25e30a8a7323935d4ad0340b95a0b69926eee755767e8e0b1cf8dd85b197d3fd",
+    "version": "0.8.0"
+  },
+  "nvidia-nccl-cu13": {
+    "bytes": 193901479,
+    "filename": "nvidia_nccl_cu13-2.27.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "b28a524abd8389b76a4a3f133c76a7aaa7005e47fcaa9d9603b90103927a3f93",
+    "version": "2.27.7"
+  },
+  "nvidia-nvjitlink": {
+    "bytes": 40709605,
+    "filename": "nvidia_nvjitlink-13.0.39-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "bc3179be558329ef9687884c6faa27cdc0659bdbc642432ec8cc6cc00d182627",
+    "version": "13.0.39"
+  },
+  "nvidia-nvshmem-cu13": {
+    "bytes": 60390470,
+    "filename": "nvidia_nvshmem_cu13-3.3.24-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "c14d09571697d2e57cb079c8daec88ab1c68cb3586532bfbd4886125a08339b7",
+    "version": "3.3.24"
+  },
+  "nvidia-nvtx": {
+    "bytes": 147197,
+    "filename": "nvidia_nvtx-13.0.39-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "cc113127785c96db8a0fe715df92db9788777b4b3d1bd713d42f75969201b5ce",
+    "version": "13.0.39"
+  },
+  "openpyxl": {
+    "bytes": 250910,
+    "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+    "version": "3.1.5"
+  },
+  "packaging": {
+    "bytes": 140049,
+    "filename": "packaging-26.4-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "version": "26.4"
+  },
+  "pip": {
+    "bytes": 1951159,
+    "filename": "pip-26.3.1-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+    "version": "26.3.1"
+  },
+  "pyarrow": {
+    "bytes": 47586063,
+    "filename": "pyarrow-23.0.1-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "813d99f31275919c383aab17f0f455a04f5a429c261cc411b1e9a8f5e4aaaa05",
+    "version": "23.0.1"
+  },
+  "scikit-learn": {
+    "bytes": 9569635,
+    "filename": "scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "56f4186829649828fcad7860ffcb311ec33d3d015943af5ec1909233fd374098",
+    "version": "1.10.0"
+  },
+  "scipy": {
+    "bytes": 35344199,
+    "filename": "scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218",
+    "version": "1.18.1"
+  },
+  "setuptools": {
+    "bytes": 876263,
+    "filename": "setuptools-84.2.1-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "version": "84.2.1"
+  },
+  "sympy": {
+    "bytes": 6299353,
+    "filename": "sympy-1.14.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+    "version": "1.14.0"
+  },
+  "threadpoolctl": {
+    "bytes": 32091,
+    "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+    "version": "3.8.0"
+  },
+  "torch": {
+    "bytes": 612623135,
+    "filename": "torch-2.9.1+cu130-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "e70e1b18881e6b3c1ce402d0a989da39f956a3a057526e03c354df23d704ce9b",
+    "version": "2.9.1+cu130"
+  },
+  "triton": {
+    "bytes": 170470207,
+    "filename": "triton-3.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "d2c6b915a03888ab931a9fd3e55ba36785e1fe70cbea0b40c6ef93b20fc85232",
+    "version": "3.5.1"
+  },
+  "typing-extensions": {
+    "bytes": 45571,
+    "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "version": "4.16.0"
+  },
+  "wheel": {
+    "bytes": 33320,
+    "filename": "wheel-0.48.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+    "version": "0.48.0"
+  },
+  "xgboost": {
+    "bytes": 57615456,
+    "filename": "xgboost-3.4.1-py3-none-manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "6adf2afa396da2ae8ed30295b50b99d4712eed9a6e0ce6cfe069290e4335e51f",
+    "version": "3.4.1"
+  }
+}

@@ -1,0 +1,15 @@
+# Custódia privada de evidências e governança v1.1
+
+Proposta operacional para aceite pelo proprietário, 13/12/2026. Os quatro ZIPs e três TARs recebidos foram conferidos por SHA-256; os ZIPs passaram CRC. Os conteúdos brutos incluem dados de ambiente, caminhos e possíveis identificadores; as licenças de redistribuição de todos os componentes não estão estabelecidas. Não colocar originais, wheels, venvs, PDFs de editoras, credenciais ou logs integrais no Git público. Preservar os bytes originais; publicar somente derivados revisados e manifestos. Os suplementos já publicados não são prova de licença da fonte de dados; manter essa pendência explícita.
+
+## Arquivo privado
+- Manifesto [ORIGINAIS-PRIVADOS-SHA256.txt](ORIGINAIS-PRIVADOS-SHA256.txt) identifica sete arquivos recebidos, não atesta a existência de uma segunda cópia.
+- Guardar dois exemplares em dispositivos/hosts independentes com acesso restrito ao proprietário, diretórios 0700 e arquivos 0600 em Linux, ou equivalente com ACL. Preferir mídia criptografada. Não expor via dashboard, servidor HTTP, Cloudflare ou GitHub público.
+- Conferir com sha256sum -c ORIGINAIS-PRIVADOS-SHA256.txt em cada diretório que contenha os sete arquivos; registrar data, local lógico, resultado e responsável, sem publicar caminhos pessoais. Não apagar as fontes antes de conferir ambas as cópias.
+- Preservar também wheelhouses aceitos (3.284.335.501 bytes no total com duplicatas entre perfis). Em cada perfil, verificar todos os nomes, tamanhos e hashes contra wheels.json publicado. Manter segunda cópia em armazenamento privado; não é necessário arquivar os venvs reconstruíveis. Proteger backup SQLite congelado separadamente.
+- Retenção: enquanto houver uso científico, publicação ou auditoria em curso; revisão anual da necessidade e acesso. Depósito público futuro exige licença/proveniência, privacidade, revisão do conteúdo e autorização do proprietário; assinatura ou carimbo externo quando exigido pelo protocolo. Hash não é assinatura nem prova de anterioridade. A política privada não encerra a pendência de fonte oficial, licenças ou publicação pública de AUD-22.
+
+## Governança
+Consulta API 13/12/2026: main protected=false e rulesets=[]; detalhes administrativos e escrita não disponíveis ao conector. Proprietário: Settings / Branches ou Rules / Rulesets, regra main; exigir PR e checks CI (tests 3.10/3.12, native, ml-classical, ml-deep, acceptance, recent-python 3.13/3.14, lint), bloquear force-push e exclusão, exigir branch atualizada. Selecionar nomes efetivamente oferecidos pelo GitHub após CI, não inventar contextos. Não exigir revisão de outra conta se o projeto tem apenas um mantenedor, a menos que haja revisor disponível; registrar essa decisão. Avaliar aplicação a administradores e exceções de emergência sem abrir bypass indiscriminado. Verificar alertas Dependabot e secret scanning conforme disponibilidade. Registrar evidência das configurações e confirmar leitura da proteção, sem publicar segredos.
+
+Gate de fechamento: comprovar custódia secundária e governança; revisar achados e limitações; somente então decidir tag/release. Não modificar serviços do Stargate.
