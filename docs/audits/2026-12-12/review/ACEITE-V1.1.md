@@ -3,17 +3,17 @@
 Escopo: engenharia/reprodutibilidade, conforme roadmap posterior à auditoria; os itens científicos do plano original de Claude permanecem rastreados nas v1.2–v1.8. Não equivale a encerrar todos os 43 achados ou a liberar uma versão estável. Não alterar o número da versão nem criar tag antes do aceite físico. Base de implementação e6fcb76f8f5909320e039fe2c88f8d54582d27f4.
 
 ## Evidências anteriores
-MyHoneyBee: 24/24 suplementos SHA-256 OK; Stargate: quatro testes de inferência passaram, health saudável, 3097 concursos e digest original. Inferência 49.999 réplicas em execução no log; tentativa de ler saída antes de terminar resultou em JSONDecodeError. Nenhuma conclusão nova pode ser extraída desse arquivo ainda.
+MyHoneyBee: 24/24 suplementos SHA-256 OK; Stargate: quatro testes de inferência passaram, health saudável, 3097 concursos e digest original. Inferência 49.999 réplicas concluída e aceite físico core aprovado em e6bbfb7, com 77 testes aprovados, nove skips, sem falhas. Veja [registro do Stargate](ACEITE-STARGATE-20261212.md). Recuperação física e aceite CUDA da revisão continuam pendentes.
 
 ## Engenharia e gates
 | Achado | Implementação/decisão | Gate restante |
 |---|---|---|
-| AUD-01 | PR13 rejeitada; validador PEP 508 em CI | CI da revisão |
+| AUD-01 | PR13 rejeitada; validador PEP 508 em CI | CI da PR22 aprovada |
 | AUD-04/05/06 | PR19 corrige manuais e consolida PR11/12 | revisão documental |
 | AUD-16 | ferramentas CI fixadas, captura ambiente, core sem dependências | locks com hashes de wheels ciência/full/CUDA e instalação isolada em ambientes compatíveis |
 | AUD-19 | manifesto removido em falha de backup; destino reservado, teste de falha | restore físico em destino novo |
 | AUD-22 | PR21 publica 24 arquivos e manifesto; CI verifica 24+14, atributos preservam bytes | quatro ZIPs locais, licença/privacidade/assinatura e depósito autorizado |
-| AUD-24 | lock por base para coletores CLI, relatório publicado só após JSON válido | testes físicos; não usar coletores antigos simultaneamente |
+| AUD-24 | lock por base para coletores CLI, relatório publicado só após JSON válido | testes físicos core aprovados; não usar coletores antigos simultaneamente |
 | AUD-25 | documentação de SIGILL e ambientes separados | causa exata não isolada; não exigir NumPy no Xeon |
 | AUD-42 | API retorna main protected=false e rulesets=[]; proteção detalhada 403 | proprietário revisar configurações de branch, checks, secret scanning e alertas; sem autorização para mudar governança |
 | AUD-14/15/17/18/20/33/34/35/36/43 | permanecem rastreados | não publicar dashboard nem afirmar hardening integral |
