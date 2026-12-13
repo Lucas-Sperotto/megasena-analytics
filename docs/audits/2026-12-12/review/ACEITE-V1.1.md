@@ -1,6 +1,6 @@
-# Gate de engenharia v1.1 — candidato, 12/12/2026
+# Aceite de engenharia v1.1 — 13/12/2026
 
-Escopo: engenharia/reprodutibilidade, conforme roadmap posterior à auditoria; os itens científicos do plano original de Claude permanecem rastreados nas v1.2–v1.8. Não equivale a encerrar todos os 43 achados ou a liberar uma versão estável. Não alterar o número da versão nem criar tag antes do aceite físico. Base de implementação e6fcb76f8f5909320e039fe2c88f8d54582d27f4.
+Escopo: engenharia/reprodutibilidade, conforme roadmap posterior à auditoria; os itens científicos do plano original de Claude permanecem rastreados nas v1.2–v1.8. Não equivale a encerrar todos os 43 achados ou homologar produção. A versão 1.1.0 identifica um marco de pesquisa; a tag exige CI final e merge. Base de implementação e6fcb76f8f5909320e039fe2c88f8d54582d27f4.
 
 ## Evidências anteriores
 MyHoneyBee: 24/24 suplementos SHA-256 OK; Stargate: quatro testes de inferência passaram, health saudável, 3097 concursos e digest original. Inferência 49.999 réplicas concluída e aceite físico core aprovado em e6bbfb7, com 77 testes aprovados, nove skips, sem falhas. Veja [registro do Stargate](ACEITE-STARGATE-20261212.md). Recuperação física e aceite CUDA da mesma revisão aprovados em 13/12/2026. Veja [conferência complementar](ACEITE-FISICO-20261213.md).
@@ -15,7 +15,7 @@ MyHoneyBee: 24/24 suplementos SHA-256 OK; Stargate: quatro testes de inferência
 | AUD-22 | PR21 publica 24 arquivos e manifesto; CI verifica 24+14, atributos preservam bytes | quatro ZIPs locais, licença/privacidade/assinatura e depósito autorizado |
 | AUD-24 | lock por base para coletores CLI, relatório publicado só após JSON válido | testes físicos core aprovados; não usar coletores antigos simultaneamente |
 | AUD-25 | documentação de SIGILL e ambientes separados | causa exata não isolada; não exigir NumPy no Xeon |
-| AUD-42 | API retorna main protected=false e rulesets=[]; proteção detalhada 403 | proprietário revisar configurações de branch, checks, secret scanning e alertas; sem autorização para mudar governança |
+| AUD-42 | Ruleset 29396832 ativo, main protegida, nove checks estritos e sem bypass | proteção verificada pela API; alertas e secret scanning ainda não verificados |
 | AUD-14/15/17/18/20/33/34/35/36/43 | permanecem rastreados | não publicar dashboard nem afirmar hardening integral |
 
 ## Aceitação física
@@ -28,10 +28,10 @@ A coleta oficial, MPI físico, testes estatísticos de tamanho/poder, validaçã
 
 ## Atualização 13/12/2026
 
-Aceite físico core e CUDA, recuperação do backup e conferência do JSON integral do Stargate aprovados na revisão e6bbfb7857a0f5eafaf87554dbafbaabcf4b2ac5 (inferência na revisão anterior e6fcb76). A suíte MyHoneyBee teve 85 aprovados, 1 skip MPI, 0 falhas; o pacote completo foi recebido e conferido em [ACEITE-MYHONEYBEE-20261213.md](ACEITE-MYHONEYBEE-20261213.md). A documentação da evidência não muda o código validado. Permanecem bloqueados o fechamento formal e a release: custódia dos ZIPs e governança da main. A validação de MPI distribuído e testes estatísticos de tamanho/poder não são substituídos por este aceite. Não há vantagem preditiva demonstrada.
+Aceite físico core e CUDA, recuperação do backup e conferência do JSON integral do Stargate aprovados na revisão e6bbfb7857a0f5eafaf87554dbafbaabcf4b2ac5 (inferência na revisão anterior e6fcb76). A suíte MyHoneyBee teve 85 aprovados, 1 skip MPI, 0 falhas; o pacote completo foi recebido e conferido em [ACEITE-MYHONEYBEE-20261213.md](ACEITE-MYHONEYBEE-20261213.md). A documentação da evidência não muda o código validado. A custódia e a governança foram posteriormente comprovadas, conforme atualização abaixo. A validação de MPI distribuído e testes estatísticos de tamanho/poder não são substituídos por este aceite. Não há vantagem preditiva demonstrada.
 
 Inventário, downloads, reinstalações isoladas e [lockfiles definitivos](../../../../locks/v1.1/linux-x86_64-cp312/) conferidos. Veja [aceite dos lockfiles](ACEITE-LOCKFILES-20261213.md). Os hashes dos wheels constam nos manifests; os binários permanecem fora do Git. Não confundir snapshot com lock final.
 
 ## Custódia e governança
 
-A [política de arquivo privado](ARQUIVO-PRIVADO-V1.1.md) e os sete hashes de originais foram registrados. A cópia privada secundária e a conferência pelo proprietário ainda precisam ser comprovadas. A API segue informando main protected=false e rulesets vazios. O conector não oferece alteração administrativa. Nenhuma release até comprovar esses gates.
+A [política de arquivo privado](ARQUIVO-PRIVADO-V1.1.md) foi executada: duas cópias do ZIP consolidado e do TAR dos wheels, hashes conferidos pelo proprietário; os 80 wheels foram verificados antes de arquivar. A API confirma main protegida pelo Ruleset 29396832. Ver [registro final](ENCERRAMENTO-V1.1-20261213.md). GO para encerramento do escopo de engenharia de pesquisa; NO-GO para implantação pública/produção. CI e merge da revisão de lançamento precedem a tag.

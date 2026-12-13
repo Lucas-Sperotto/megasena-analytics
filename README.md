@@ -1,4 +1,4 @@
-# Mega-Sena Analytics — 1.0.0rc1
+# Mega-Sena Analytics — 1.1.0
 
 Laboratório científico público de matemática, estatística, otimização combinatória, aprendizado de máquina e computação de alto desempenho. Software GPL-3.0; sem vínculo com a CAIXA, sem apostas reais e sem garantia de previsão ou retorno. Sob sorteios uniformes independentes, todas as combinações distintas de seis dezenas têm a mesma chance de sena.
 
@@ -34,7 +34,7 @@ MPI e CUDA são opcionais. Experimentos pesados devem usar nós alocados. Veja [
 
 ## Resultados experimentais
 
-- [Auditoria independente assistida por IA e revisão bibliográfica de 12/12/2026](docs/audits/2026-12-12/README.md): relatórios originais Claude e Gemini, parecer consolidado, triagem dos 43 achados e referências. A candidata não está liberada como estável; a sensibilidade do teste de interseções e o poder prospectivo exigem revisão.
+- [Auditoria independente assistida por IA e revisão bibliográfica de 12/12/2026](docs/audits/2026-12-12/README.md): relatórios originais Claude e Gemini, parecer consolidado, triagem dos 43 achados e referências. A v1.1.0 é um marco de engenharia de pesquisa, não uma homologação de produção ou de previsibilidade; a calibração dos testes e o poder prospectivo exigem revisão.
 
 O dashboard em /campaigns navega os resultados históricos versionados, gráficos, calibração, tabelas e carteira registrada. Veja também o [protocolo de pesquisa sobre previsibilidade](docs/PREDICTABILITY.md).
 
@@ -45,7 +45,7 @@ O dashboard em /campaigns navega os resultados históricos versionados, gráfico
 
 ## Próxima fase científica
 
-[Gate de engenharia v1.1](docs/audits/2026-12-12/review/ACEITE-V1.1.md): rastreabilidade do aceite, execução longa, integridade, backup e dependências. Candidata, não release estável.
+[Gate de engenharia v1.1](docs/audits/2026-12-12/review/ACEITE-V1.1.md): rastreabilidade do aceite, execução longa, integridade, backup e dependências. Aceite técnico documentado; ver [escopo de lançamento](docs/RELEASE.md).
 
 [Fundamentos v2 e gates de implementação](docs/audits/2026-12-12/review/FUNDAMENTOS-V2.md). Os seis textos prioritários foram recebidos; a proposta inicial não substitui revisão integral, validação prospectiva ou aceite.
 
@@ -58,4 +58,4 @@ O dashboard em /campaigns navega os resultados históricos versionados, gráfico
     bash scripts/acceptance.sh
     PYTHON=.venv/bin/python NATIVE=1 EXACT=1 bash scripts/acceptance.sh
 
-A segunda linha requer recursos alocados e compiladores. Examine skips e evidências. O núcleo core foi aceito fisicamente no Stargate, e CUDA/ML no MyHoneyBee; a candidata ainda exige validação independente dos dados oficiais e demais gates de release. Não há evidência de vantagem preditiva prospectiva. Não habilite os serviços antes do aceite.
+A segunda linha requer recursos alocados e compiladores. Examine skips e evidências. O núcleo core foi aceito fisicamente no Stargate, e CUDA/ML no MyHoneyBee; a validação independente dos dados oficiais e os gates de implantação continuam pendentes. Não há evidência de vantagem preditiva prospectiva. Não habilite os serviços antes do aceite.
