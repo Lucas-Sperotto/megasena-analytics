@@ -25,6 +25,8 @@ class LockToolTests(unittest.TestCase):
             wheel = root / "sample-1.0-py3-none-any.whl"
             with zipfile.ZipFile(wheel, "w") as z:
                 z.writestr("sample-1.0.dist-info/METADATA", "Name: sample\nVersion: 1.0\n")
+                z.writestr("sample/_vendor/other-9.0.dist-info/METADATA",
+                           "Name: other\nVersion: 9.0\n")
             tags = {Tag("py3", "none", "any")}
             inventory = mod.wheel_inventory(root, tags)
             self.assertEqual(inventory["sample"]["sha256"], mod.digest(wheel))
@@ -42,6 +44,39 @@ class LockToolTests(unittest.TestCase):
             out.rmdir()
             with self.assertRaises(ValueError):
                 mod.wheel_inventory(root, tags)
+
+    def test_duplicate_top_level_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            wheel = root / "sample-1.0-py3-none-any.whl"
+            with zipfile.ZipFile(wheel, "w") as z:
+                z.writestr("sample-1.0.dist-info/METADATA", "Name: sample\nVersion: 1.0\n")
+                z.writestr("other-1.0.dist-info/METADATA", "Name: other\nVersion: 1.0\n")
+            with self.assertRaises(ValueError):
+                mod.wheel_inventory(root, {Tag("py3", "none", "any")})
+
+    def test_reuse_and_profile_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            dest = root / "dest"
+            source.mkdir()
+            dest.mkdir()
+            wheel = source / "sample-1.0-py3-none-any.whl"
+            wheel.write_bytes(b"test bytes")
+            mod.copy_wheelhouse(source, dest)
+            self.assertEqual(mod.digest(wheel), mod.digest(dest / wheel.name))
+            self.assertEqual(wheel.read_bytes(), b"test bytes")
+            (source / "unexpected.txt").write_text("not a wheel")
+            with self.assertRaises(ValueError):
+                mod.copy_wheelhouse(source, dest)
+        versions = mod.pinned(mod.SNAPSHOT.read_text())
+        common = {n: versions[n] for n in mod.SCIENCE + mod.TOOLCHAIN}
+        mod.validate_versions("science", common, versions, common)
+        with self.assertRaises(ValueError):
+            mod.validate_versions("science", {}, versions, common)
+        with self.assertRaises(ValueError):
+            mod.validate_versions("cuda", common, versions, common)
 
 
 if __name__ == "__main__":

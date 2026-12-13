@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -64,7 +65,10 @@ def wheel_inventory(directory, compatible=None):
         if name in inventory or not (tags & wheel_tags):
             raise ValueError("Duplicate or incompatible wheel: " + path.name)
         with zipfile.ZipFile(path) as z:
-            names = [n for n in z.namelist() if n.endswith(".dist-info/METADATA")]
+            # Only the distribution's top-level metadata, not vendored
+            # packages nested within e.g. setuptools/_vendor/.
+            names = [n for n in z.namelist()
+                     if n.count("/") == 1 and n.endswith(".dist-info/METADATA")]
             if len(names) != 1 or z.getinfo(names[0]).file_size > 1024 * 1024:
                 raise ValueError("Invalid wheel metadata: " + path.name)
             metadata = email.message_from_bytes(z.read(names[0]))
@@ -95,7 +99,44 @@ def execute(args, log, env):
                        stdout=f, stderr=subprocess.STDOUT, check=True)
 
 
-def build(profile, out):
+def copy_wheelhouse(source, destination):
+    """Reuse previously downloaded wheels without editing the originals."""
+    source = source.resolve(strict=True)
+    if not source.is_dir():
+        raise ValueError("Reuse source must be a directory")
+    entries = sorted(source.iterdir())
+    if not entries:
+        raise ValueError("Empty reuse source")
+    for path in entries:
+        if not path.is_file() or path.is_symlink() or path.suffix != ".whl":
+            raise ValueError("Unexpected reuse entry: " + path.name)
+        target = destination / path.name
+        shutil.copyfile(path, target)
+        if digest(path) != digest(target):
+            raise ValueError("Copy hash mismatch: " + path.name)
+
+
+def validate_versions(profile, actual, versions, common):
+    if profile == "cuda":
+        if actual != versions:
+            raise ValueError("CUDA wheel set differs from observed version pins")
+        return
+    roots = SCIENCE if profile == "science" else FULL
+    for name in roots + TOOLCHAIN:
+        if actual.get(name) != common[name]:
+            raise ValueError("Missing or incorrect required wheel: " + name)
+    for name, version in actual.items():
+        if name in common and version != common[name]:
+            raise ValueError("Wheel violates observed constraint: " + name)
+    if any(n.startswith("nvidia-") or n == "triton" for n in actual):
+        raise ValueError("Unexpected CUDA dependency in CPU profile")
+    if profile == "full-cpu" and actual.get("torch") != "2.9.1+cpu":
+        raise ValueError("Expected explicit CPU wheel")
+    if profile == "science" and any(n in actual for n in ("torch", "xgboost", "pyarrow")):
+        raise ValueError("Unexpected full-profile dependency in science profile")
+
+
+def build(profile, out, reuse=None):
     if (sys.implementation.name != "cpython" or sys.version_info[:2] != (3, 12)
             or sys.platform != "linux" or platform.machine() != "x86_64"):
         raise ValueError("This recipe requires Linux x86_64 CPython 3.12")
@@ -119,44 +160,44 @@ def build(profile, out):
         constraints.write_text("".join(f"{n}=={v}\n" for n, v in sorted(common.items())))
         downloader = [sys.executable, "-m", "pip", "download", "--only-binary=:all:",
                       "--no-cache-dir", "--dest", str(wheels)]
-        torch_wheel = None
-        if profile in TORCH:
-            version = versions["torch"] if profile == "cuda" else "2.9.1+cpu"
-            execute(downloader + ["--no-deps", "--index-url", TORCH[profile],
-                                  "torch==" + version], out / "download-torch.log", env)
-            found = list(wheels.glob("torch-*.whl"))
-            if len(found) != 1:
-                raise ValueError("Expected exactly one torch wheel")
-            torch_wheel = found[0]
-        if profile == "cuda":
-            requested = out / "requested.txt"
-            requested.write_text("".join(f"{n}=={v}\n" for n, v in sorted(versions.items())
-                                         if n != "torch"))
-            execute(downloader + ["--no-deps", "--index-url", PYPI, "-r", str(requested)],
-                    out / "download-pypi.log", env)
+        if reuse is not None:
+            print("Stage: reuse existing wheelhouse", flush=True)
+            copy_wheelhouse(reuse, wheels)
         else:
-            roots = SCIENCE if profile == "science" else FULL
-            requirements = [f"{n}=={common[n]}" for n in roots + TOOLCHAIN]
-            if torch_wheel:
-                requirements.append(str(torch_wheel))
-            execute(downloader + ["--index-url", PYPI, "-c", str(constraints)] + requirements,
-                    out / "download-pypi.log", env)
+            torch_wheel = None
+            if profile in TORCH:
+                version = versions["torch"] if profile == "cuda" else "2.9.1+cpu"
+                execute(downloader + ["--no-deps", "--index-url", TORCH[profile],
+                                      "torch==" + version], out / "download-torch.log", env)
+                found = list(wheels.glob("torch-*.whl"))
+                if len(found) != 1:
+                    raise ValueError("Expected exactly one torch wheel")
+                torch_wheel = found[0]
+            if profile == "cuda":
+                requested = out / "requested.txt"
+                requested.write_text("".join(f"{n}=={v}\n" for n, v in sorted(versions.items())
+                                             if n != "torch"))
+                execute(downloader + ["--no-deps", "--index-url", PYPI, "-r", str(requested)],
+                        out / "download-pypi.log", env)
+            else:
+                roots = SCIENCE if profile == "science" else FULL
+                requirements = [f"{n}=={common[n]}" for n in roots + TOOLCHAIN]
+                if torch_wheel:
+                    requirements.append(str(torch_wheel))
+                execute(downloader + ["--index-url", PYPI, "-c", str(constraints)] + requirements,
+                        out / "download-pypi.log", env)
         inventory = wheel_inventory(wheels)
         actual = {n: row["version"] for n, row in inventory.items()}
-        if profile == "cuda" and actual != versions:
-            raise ValueError("CUDA wheel set differs from observed version pins")
-        if profile == "full-cpu" and actual.get("torch") != "2.9.1+cpu":
-            raise ValueError("Expected explicit CPU wheel")
-        if profile != "cuda" and any(n.startswith("nvidia-") for n in actual):
-            raise ValueError("Unexpected CUDA dependency in CPU profile")
-        if profile == "science" and "torch" in actual:
-            raise ValueError("Unexpected torch dependency in science profile")
+        validate_versions(profile, actual, versions, common)
         for n, row in inventory.items():
-            row["requested_index"] = TORCH[profile] if n == "torch" else PYPI
+            row["requested_index"] = (TORCH[profile] if n == "torch" else PYPI) if reuse is None else None
+            row["retrieval"] = "download" if reuse is None else "local-wheelhouse-reuse"
         write_lock(out, inventory)
         (out / "recipe.json").write_text(json.dumps({
             "profile": profile, "python": sys.version, "platform": platform.platform(),
-            "snapshot_sha256": digest(SNAPSHOT), "code_commit": subprocess.check_output(
+            "snapshot_sha256": digest(SNAPSHOT),
+            "retrieval": "download" if reuse is None else "local-wheelhouse-reuse",
+            "code_commit": subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "note": "Hashes of retrieved wheels, not historical wheel provenance."
         }, indent=2) + "\n")
@@ -199,5 +240,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", required=True, choices=("science", "full-cpu", "cuda"))
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--reuse-wheelhouse", type=Path,
+                        help="Copy wheels from a previous download; no network resolution")
     args = parser.parse_args()
-    build(args.profile, args.out)
+    build(args.profile, args.out, args.reuse_wheelhouse)
