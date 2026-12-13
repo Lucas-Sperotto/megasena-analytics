@@ -5,6 +5,13 @@ type: software
 authors:
   - given-names: "Lucas"
     family-names: "Kriesel Sperotto"
-version: "1.0.0rc1"
+version: "1.1.0"
 repository-code: https://github.com/Lucas-Sperotto/megasena-analytics
 license: GPL-3.0-only
+abstract: "Laboratório científico de estatística, probabilidade, otimização combinatória, aprendizado de máquina e HPC. Versão de pesquisa com resultados históricos e ambientes computacionais documentados; não demonstra vantagem preditiva prospectiva."
+keywords:
+  - statistics
+  - probability
+  - reproducibility
+  - high-performance computing
+  - combinatorial optimization

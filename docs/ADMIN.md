@@ -1,4 +1,4 @@
-# Manual do administrador — v1.0.0rc1
+# Manual do administrador — v1.1.0
 
 ## Pré-requisitos e isolamento
 Linux, Python 3.10+, módulo venv, Git e espaço local. GCC/G++/make para CPU, MPI e CUDA opcionais. Não instalar pacotes de sistema automaticamente. Use conta sem root, sem alterar Stargate Control, Cloudflare, SSH, firewall ou Docker. Escolha diretório próprio, por exemplo /srv/projects/megasena-analytics, com permissão de escrita. Para testar a candidata sem alterar instalação em uso, clone em outro diretório.
@@ -77,4 +77,4 @@ O perfil core não possui dependências externas (requirements-core.txt). Captur
     data/venv-core/bin/python scripts/capture-environment.py reports/env-core-NEW
     bash scripts/verify-public-evidence.sh
 
-No PC use .venv-cuda/bin/python para a captura em outro diretório. pip-freeze e metadados não são lockfiles com hashes de wheels. Para ciência/full/CUDA ainda é necessário preparar conjuntos de wheels aprovados por plataforma, fixar hashes, e instalar/testar em venv descartável com pip --require-hashes. Não misture índices CPU/CUDA nem altere o ambiente validado. A CI valida sintaxe dos requirements e fixa as versões do linter e do validador.
+No PC use .venv-cuda/bin/python para a captura em outro diretório. pip-freeze e metadados não são lockfiles com hashes de wheels. Os perfis Science, Full CPU e CUDA foram reinstalados e testados com hashes para CPython 3.12 Linux x86_64; consulte locks/README.md e locks/v1.1/linux-x86_64-cp312. Os locks não se aplicam automaticamente a outras plataformas, e o instalador genérico science/full continua usando intervalos de versões. Para reprodução exata use o wheelhouse e o lock do perfil aceito. Não misture índices CPU/CUDA nem altere o ambiente validado. A CI valida sintaxe dos requirements e fixa as versões do linter e do validador.
