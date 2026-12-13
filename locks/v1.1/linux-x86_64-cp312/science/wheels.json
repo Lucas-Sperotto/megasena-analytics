@@ -1,0 +1,114 @@
+{
+  "cloudpickle": {
+    "bytes": 22399,
+    "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+    "version": "3.1.3"
+  },
+  "defusedxml": {
+    "bytes": 25604,
+    "filename": "defusedxml-0.7.1-py2.py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+    "version": "0.7.1"
+  },
+  "et-xmlfile": {
+    "bytes": 18059,
+    "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+    "version": "2.0.0"
+  },
+  "joblib": {
+    "bytes": 306115,
+    "filename": "joblib-1.6.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+    "version": "1.6.0"
+  },
+  "narwhals": {
+    "bytes": 510583,
+    "filename": "narwhals-2.31.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "0c24d825592f8dee23e9fc869d7a129456481f6e7708def3091d04f68efafde6",
+    "version": "2.31.0"
+  },
+  "numpy": {
+    "bytes": 15720599,
+    "filename": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507",
+    "version": "2.5.5"
+  },
+  "openpyxl": {
+    "bytes": 250910,
+    "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+    "version": "3.1.5"
+  },
+  "packaging": {
+    "bytes": 140049,
+    "filename": "packaging-26.4-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "version": "26.4"
+  },
+  "pip": {
+    "bytes": 1951159,
+    "filename": "pip-26.3.1-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+    "version": "26.3.1"
+  },
+  "scikit-learn": {
+    "bytes": 9569635,
+    "filename": "scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "56f4186829649828fcad7860ffcb311ec33d3d015943af5ec1909233fd374098",
+    "version": "1.10.0"
+  },
+  "scipy": {
+    "bytes": 35344199,
+    "filename": "scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218",
+    "version": "1.18.1"
+  },
+  "setuptools": {
+    "bytes": 876263,
+    "filename": "setuptools-84.2.1-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "version": "84.2.1"
+  },
+  "threadpoolctl": {
+    "bytes": 32091,
+    "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+    "version": "3.8.0"
+  },
+  "wheel": {
+    "bytes": 33320,
+    "filename": "wheel-0.48.0-py3-none-any.whl",
+    "requested_index": null,
+    "retrieval": "local-wheelhouse-reuse",
+    "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+    "version": "0.48.0"
+  }
+}
