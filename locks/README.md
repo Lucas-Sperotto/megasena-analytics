@@ -1,0 +1,19 @@
+# Reprodutibilidade de dependências
+
+O núcleo core não possui dependências externas; requirements-core.txt documenta isso. O ambiente CPython 3.14 do Xeon continua isolado. Este procedimento destina-se exclusivamente ao Linux x86_64 CPython 3.12 moderno.
+
+O arquivo observed-cuda-py312-linux-x86_64.txt preserva o pip-freeze --all de 13/12/2026; SHA-256 041b4daac692ba315d25fd6ed696a5f020d935507c3cb97f9354906e73874306. Não é lock de artefatos. O script usa as versões observadas como pins; o perfil science usa somente raízes científicas e ferramentas, full-cpu inclui XGBoost, Parquet e Torch 2.9.1+cpu (candidato), CUDA exige as 41 versões exatas. O PyTorch é baixado explicitamente do índice correspondente, demais wheels do PyPI. Não há fallback de índices, compilação de fonte ou instalação no venv original. A disponibilidade futura dos wheels não está garantida; falhas de resolução devem ser registradas, não contornadas trocando versões silenciosamente.
+
+## Gerar e verificar no MyHoneyBee
+
+    cd ~/projects/megasena-analytics
+    mkdir -p reports
+    for profile in science full-cpu cuda; do
+        .venv-cuda/bin/python scripts/lock-profile.py --profile "$profile" --out "reports/lock-v11-$profile-NEW" || break
+    done
+
+Troque NEW por ID único. O script recusa diretório existente. Planeje espaço para downloads e venvs descartáveis, especialmente CUDA. Cada execução gera requirements.lock com hashes reais de wheels, wheels.json (manifesto), recipe.json, installed.json, logs, status.txt. Instala em novo venv exclusivamente do wheelhouse com pip --no-index --require-hashes, compara todo inventário instalado, executa pip check, importações e suíte de testes; CUDA requer dispositivo e ativa testes CUDA. No caso de falha, preserve o diretório para diagnóstico. Não use o mesmo diretório para nova tentativa. A ferramenta é testada offline em CI, não baixa bibliotecas gigantes em CI.
+
+## Aceite
+
+Examinar status, lock, manifestos e logs de cada perfil. Confirmar que os testes pertinentes realmente executaram (skips não equivalem a aprovações). Não arquivar wheels gigantes ou venvs no Git: manter cópia privada dos wheels e manifestos, publicar apenas locks e resultados revisados. Para reinstalar posteriormente em plataforma compatível, verificar os hashes e executar pip install --no-index --find-links WHEELHOUSE --require-hashes -r requirements.lock em novo ambiente. Hash prova bytes do artefato baixado, não prova origem dos wheels usados no passado nem substitui auditoria de licenças/segurança. Não usar estes locks no Xeon ou em outra versão do Python. O gate AUD-16 só será aprovado após verificação física dos três perfis.
